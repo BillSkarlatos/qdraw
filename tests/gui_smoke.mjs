@@ -68,8 +68,14 @@ click([...document.querySelectorAll("#props button")].find((b) => b.textContent 
 check(app().pulses.length === 1 && /SWAP at 180/.test(document.querySelector("#tab-pulses").textContent), "exchange pulse added with its effect shown");
 check(document.querySelectorAll("#tab-pulses .timeline rect.bar").length === 1, "timeline draws the pulse");
 
-// initial spins: d0 down, d1 up (double-click cycles)
-canvas.dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true }));
+// initial spins: d0 down, d1 up. A double-click on a dot cycles its spin: the browser reports it as a
+// second press (detail 2), because the first press redraws the dot and no dblclick event follows
+const press2 = (el) => { el.dispatchEvent(new window.MouseEvent("mousedown", { bubbles: true, button: 0, detail: 2 }));
+                         window.dispatchEvent(new window.MouseEvent("mouseup", { bubbles: true })); };
+press2(dotEl("d0"));
+check(app().dots[0].spin === "u", "double-clicking a dot cycles its initial spin");
+press2(dotEl("d0")); press2(dotEl("d0")); press2(dotEl("d0"));
+check(app().dots[0].spin === "d", "four double-clicks bring it back");
 mouse(dotEl("d1"), "mousedown", 500, 250); mouse(window, "mouseup", 500, 250);
 click([...document.querySelectorAll("#props .segmented button")].find((b) => /up/.test(b.textContent)));
 check(app().dots.map((d) => d.spin).join("") === "du", "initial spin set from the properties panel");

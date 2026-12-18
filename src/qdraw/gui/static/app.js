@@ -375,6 +375,10 @@
     if (tool === "dot" && !dotEl) { addDotAt(M.snap(w.x), M.snap(w.y)); return; }
     if (dotEl) {
       const d = M.findDot(state, dotEl.dataset.dot);
+      if (e.detail === 2 && state.mode === "pulses") {   // double-click cycles the initial spin; the redraw on
+        cycleSpin(d);                                     // the first press stops the browser's own dblclick
+        return;
+      }
       selection = { kind: "dot", id: d.id };
       if (results) probe = d.id;
       drag = { kind: "move", id: d.id, ox: w.x - d.x, oy: w.y - d.y, moved: false };
@@ -451,14 +455,11 @@
     persist();
   }, { passive: false });
 
-  canvas.addEventListener("dblclick", (e) => {
-    const dotEl = e.target.closest("[data-dot]");
-    if (!dotEl || state.mode !== "pulses") return;
-    const d = M.findDot(state, dotEl.dataset.dot);
+  function cycleSpin(d) {
     checkpoint();
     d.spin = M.SPINS[(M.SPINS.indexOf(d.spin) + 1) % M.SPINS.length];
     changed();
-  });
+  }
 
   // palette drag-and-drop
   document.querySelectorAll(".palette").forEach((btn) => {

@@ -30,7 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     from . import Simulation, simulate
     from .gui.server import _jsonable
     try:
-        sim = Simulation.from_json(Path(args.file))
+        doc = json.loads(Path(args.file).read_text(encoding="utf-8-sig"))
+        if "mode" in (doc.get("layout") or {}).get("gui", {}):    # an editor file: derive frame, times and
+            from .gui.server import prepare                      # observables as the editor does
+            doc, _ = prepare(doc)
+        sim = Simulation.from_dict(doc)
         sim.validate()
     except Exception as exc:
         print(f"{args.file}: invalid: {exc}", file=sys.stderr)

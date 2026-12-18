@@ -372,3 +372,14 @@ def test_cli_validate_and_run(tmp_path, capsys):
     bad = tmp_path / "bad.json"
     bad.write_text("{}")
     assert cli_main(["validate", str(bad)]) == 1
+
+
+def test_cli_runs_editor_files_like_the_editor(tmp_path):
+    src = Path(__file__).parents[1] / "examples" / "gui" / "frustrated_triangles.qdraw.json"
+    out = tmp_path / "tri.results.json"
+    assert cli_main(["run", str(src), "-o", str(out)]) == 0
+    res = json.loads(out.read_text())
+    assert len(res["times"]) == 251 and res["times"][-1] == pytest.approx(500)      # gui duration and points
+    assert res["expectations"]["PS[a0–a1]"][-1] == pytest.approx(1)                  # the editor's bond traces
+    saved, _ = prepare(json.loads(src.read_text()))                                  # a saved editor file is
+    assert prepare(saved)[0] == saved                                                # prepared the same again
