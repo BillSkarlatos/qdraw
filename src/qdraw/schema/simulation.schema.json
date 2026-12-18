@@ -1,0 +1,1031 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qdraw:simulation:0.4",
+  "title": "QDraw simulation IR",
+  "description": "Units: frequencies and energies in GHz (E/h), times in ns, magnetic fields in T, lengths in nm, charge-noise energies in ueV, Lindblad rates in 1/ns. Complex numbers are [re, im]. Basis: |0> = |down> (the ground state when g > 0); encoded qubits: ST |0> = |S>, EO |0> = singlet on the first pair.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "device",
+    "initial_state",
+    "times"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "device": {
+      "$ref": "#/$defs/device"
+    },
+    "initial_state": {
+      "$ref": "#/$defs/initial_state"
+    },
+    "times": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "schedule": {
+      "$ref": "#/$defs/schedule"
+    },
+    "noise": {
+      "$ref": "#/$defs/noise_model"
+    },
+    "frame": {
+      "$ref": "#/$defs/frame"
+    },
+    "observables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observable"
+      }
+    },
+    "circuit": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/circuit"
+        }
+      ]
+    },
+    "compiler": {
+      "$ref": "#/$defs/compiler"
+    },
+    "layout": {
+      "type": "object",
+      "description": "GUI-only state (labels, canvas view, groups); ignored by the physics."
+    }
+  },
+  "$defs": {
+    "number2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "complex": {
+      "$ref": "#/$defs/number2"
+    },
+    "dot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pair": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dot_id"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "dot_list": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dot_id"
+          }
+        }
+      ]
+    },
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "g": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec3"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ]
+    },
+    "dot": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/dot_id"
+        },
+        "position": {
+          "$ref": "#/$defs/number2",
+          "description": "nm"
+        },
+        "g": {
+          "$ref": "#/$defs/g"
+        },
+        "local_field": {
+          "$ref": "#/$defs/vec3",
+          "description": "T"
+        },
+        "frequency_offset": {
+          "type": "number",
+          "description": "GHz"
+        },
+        "charge_sensitivity": {
+          "type": "number",
+          "description": "d f_Larmor / d eps, GHz/ueV"
+        }
+      }
+    },
+    "coupling": {
+      "type": "object",
+      "required": [
+        "dots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dots": {
+          "$ref": "#/$defs/pair"
+        },
+        "J": {
+          "type": "number",
+          "description": "static exchange, GHz"
+        },
+        "dm_vector": {
+          "$ref": "#/$defs/vec3",
+          "description": "GHz"
+        },
+        "charge_sensitivity": {
+          "type": "number",
+          "description": "d ln J / d eps, 1/ueV"
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": [
+        "dots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "magnetic_field": {
+          "$ref": "#/$defs/vec3",
+          "description": "T"
+        },
+        "dots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/dot"
+          }
+        },
+        "couplings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coupling"
+          }
+        },
+        "material": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "description": "host material id from qdraw.materials (provenance; dots keep explicit g values)"
+        }
+      }
+    },
+    "segment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "duration",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "constant"
+            },
+            "duration": {
+              "$ref": "#/$defs/positive"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "duration",
+            "start",
+            "stop"
+          ],
+          "properties": {
+            "type": {
+              "const": "ramp"
+            },
+            "duration": {
+              "$ref": "#/$defs/positive"
+            },
+            "start": {
+              "type": "number"
+            },
+            "stop": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "duration",
+            "amplitude",
+            "sigma"
+          ],
+          "properties": {
+            "type": {
+              "const": "gaussian"
+            },
+            "duration": {
+              "$ref": "#/$defs/positive"
+            },
+            "amplitude": {
+              "type": "number"
+            },
+            "sigma": {
+              "$ref": "#/$defs/positive"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "duration",
+            "amplitude"
+          ],
+          "properties": {
+            "type": {
+              "const": "hann"
+            },
+            "duration": {
+              "$ref": "#/$defs/positive"
+            },
+            "amplitude": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "dt",
+            "values"
+          ],
+          "properties": {
+            "type": {
+              "const": "samples"
+            },
+            "dt": {
+              "$ref": "#/$defs/positive"
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "waveform": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    },
+    "instruction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "dots",
+            "waveform"
+          ],
+          "properties": {
+            "type": {
+              "const": "exchange"
+            },
+            "dots": {
+              "$ref": "#/$defs/pair"
+            },
+            "t0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "waveform": {
+              "$ref": "#/$defs/waveform"
+            },
+            "frequency": {
+              "type": "number",
+              "minimum": 0,
+              "description": "modulation, GHz: J = w (1 + cos(2 pi f t + phase))"
+            },
+            "phase": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "targets",
+            "frequency",
+            "waveform"
+          ],
+          "properties": {
+            "type": {
+              "const": "drive"
+            },
+            "targets": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/complex"
+              }
+            },
+            "frequency": {
+              "type": "number",
+              "description": "GHz"
+            },
+            "phase": {
+              "type": "number",
+              "description": "rad"
+            },
+            "t0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "waveform": {
+              "$ref": "#/$defs/waveform"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "dot",
+            "waveform"
+          ],
+          "properties": {
+            "type": {
+              "const": "detuning"
+            },
+            "dot": {
+              "$ref": "#/$defs/dot_id"
+            },
+            "t0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "waveform": {
+              "$ref": "#/$defs/waveform"
+            }
+          }
+        }
+      ]
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instructions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/instruction"
+          }
+        }
+      }
+    },
+    "noise_source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "sqrt_psd_1hz"
+          ],
+          "description": "standard charge noise: sqrt(S_eps) at 1 Hz in ueV/sqrt(Hz), coupled through device charge sensitivities",
+          "properties": {
+            "type": {
+              "const": "charge_noise"
+            },
+            "sqrt_psd_1hz": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exponent": {
+              "type": "number"
+            },
+            "f_min": {
+              "$ref": "#/$defs/positive",
+              "description": "GHz"
+            },
+            "f_max": {
+              "$ref": "#/$defs/positive",
+              "description": "GHz"
+            },
+            "correlation_length": {
+              "$ref": "#/$defs/corr_length"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "sigma"
+          ],
+          "properties": {
+            "type": {
+              "const": "quasistatic_frequency"
+            },
+            "sigma": {
+              "$ref": "#/$defs/per_dot_nonneg"
+            },
+            "dots": {
+              "$ref": "#/$defs/dot_list"
+            },
+            "correlation": {
+              "$ref": "#/$defs/correlation"
+            },
+            "correlation_length": {
+              "$ref": "#/$defs/corr_length"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "sigma_rel"
+          ],
+          "properties": {
+            "type": {
+              "const": "quasistatic_exchange"
+            },
+            "sigma_rel": {
+              "type": "number",
+              "minimum": 0
+            },
+            "couplings": {
+              "$ref": "#/$defs/pair_list"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "T1"
+          ],
+          "properties": {
+            "type": {
+              "const": "relaxation"
+            },
+            "T1": {
+              "$ref": "#/$defs/positive"
+            },
+            "dots": {
+              "$ref": "#/$defs/dot_list"
+            },
+            "excited_population": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "Tphi"
+          ],
+          "properties": {
+            "type": {
+              "const": "dephasing"
+            },
+            "Tphi": {
+              "$ref": "#/$defs/positive"
+            },
+            "dots": {
+              "$ref": "#/$defs/dot_list"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "amplitude"
+          ],
+          "description": "S(f) = amplitude / f^exponent on the Larmor frequency; amplitude in GHz^(1+exponent)",
+          "properties": {
+            "type": {
+              "const": "one_over_f"
+            },
+            "amplitude": {
+              "$ref": "#/$defs/per_dot_nonneg"
+            },
+            "f_min": {
+              "$ref": "#/$defs/positive",
+              "description": "GHz"
+            },
+            "f_max": {
+              "$ref": "#/$defs/positive",
+              "description": "GHz"
+            },
+            "exponent": {
+              "type": "number"
+            },
+            "dots": {
+              "$ref": "#/$defs/dot_list"
+            },
+            "correlation": {
+              "$ref": "#/$defs/correlation"
+            },
+            "correlation_length": {
+              "$ref": "#/$defs/corr_length"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "amplitude"
+          ],
+          "description": "relative exchange noise J -> J (1 + eps(t)), S_eps(f) = amplitude / f^exponent",
+          "properties": {
+            "type": {
+              "const": "one_over_f_exchange"
+            },
+            "amplitude": {
+              "type": "number",
+              "minimum": 0
+            },
+            "f_min": {
+              "$ref": "#/$defs/positive",
+              "description": "GHz"
+            },
+            "f_max": {
+              "$ref": "#/$defs/positive",
+              "description": "GHz"
+            },
+            "exponent": {
+              "type": "number"
+            },
+            "couplings": {
+              "$ref": "#/$defs/pair_list"
+            }
+          }
+        }
+      ]
+    },
+    "noise_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/noise_source"
+          }
+        },
+        "realizations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        }
+      }
+    },
+    "frame": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "lab"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "frequency"
+          ],
+          "properties": {
+            "type": {
+              "const": "rotating"
+            },
+            "frequency": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              ],
+              "description": "GHz; one value, or one per dot (qubit frame)"
+            },
+            "rwa": {
+              "type": "boolean"
+            },
+            "secular": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "initial_state": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "spins"
+          ],
+          "properties": {
+            "type": {
+              "const": "product"
+            },
+            "spins": {
+              "type": "string",
+              "pattern": "^[01ud+\\-rl↑↓]+$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "pairs"
+          ],
+          "properties": {
+            "type": {
+              "const": "singlets"
+            },
+            "pairs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pair"
+              }
+            },
+            "others": {
+              "type": "string",
+              "pattern": "^[01ud+\\-rl↑↓]$"
+            },
+            "spins": {
+              "type": "string",
+              "pattern": "^[01ud+\\-rl↑↓]+$",
+              "description": "one character per dot (device order); paired dots' characters are ignored"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "amplitudes"
+          ],
+          "properties": {
+            "type": {
+              "const": "vector"
+            },
+            "amplitudes": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/complex"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "bits"
+          ],
+          "properties": {
+            "type": {
+              "const": "logical"
+            },
+            "bits": {
+              "type": "string",
+              "pattern": "^[01]+$"
+            }
+          }
+        }
+      ]
+    },
+    "observable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "terms"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "coeff",
+              "ops"
+            ],
+            "properties": {
+              "coeff": {
+                "$ref": "#/$defs/complex"
+              },
+              "ops": {
+                "type": "object",
+                "additionalProperties": {
+                  "enum": [
+                    "X",
+                    "Y",
+                    "Z"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "corr_length": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ]
+    },
+    "correlation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "pair_list": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pair"
+          }
+        }
+      ]
+    },
+    "per_dot_nonneg": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      ]
+    },
+    "circuit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qasm"
+      ],
+      "properties": {
+        "qasm": {
+          "type": "string",
+          "description": "OpenQASM 2/3 subset"
+        },
+        "qubits": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/dot_id"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/dot_id"
+                    },
+                    "minItems": 1,
+                    "maxItems": 3
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "t0": {
+          "type": "number",
+          "minimum": 0
+        },
+        "encoding": {
+          "enum": [
+            "ld",
+            "st",
+            "eo"
+          ]
+        }
+      }
+    },
+    "compiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "single_qubit": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "gaussian",
+                    "hann",
+                    "square"
+                  ]
+                },
+                "duration": {
+                  "$ref": "#/$defs/positive"
+                }
+              }
+            }
+          ]
+        },
+        "two_qubit": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "hann",
+                    "square"
+                  ]
+                },
+                "duration": {
+                  "$ref": "#/$defs/positive"
+                }
+              }
+            }
+          ]
+        },
+        "qubit_frequencies": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "drive_crosstalk": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/complex"
+            }
+          }
+        }
+      }
+    }
+  }
+}

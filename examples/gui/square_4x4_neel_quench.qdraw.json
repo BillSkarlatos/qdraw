@@ -1,0 +1,647 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "square-4x4",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "d0_0",
+        "position": [
+          0,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d0_1",
+        "position": [
+          100,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d0_2",
+        "position": [
+          200,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d0_3",
+        "position": [
+          300,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_0",
+        "position": [
+          0,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_1",
+        "position": [
+          100,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_2",
+        "position": [
+          200,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_3",
+        "position": [
+          300,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d2_0",
+        "position": [
+          0,
+          200
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d2_1",
+        "position": [
+          100,
+          200
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d2_2",
+        "position": [
+          200,
+          200
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d2_3",
+        "position": [
+          300,
+          200
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d3_0",
+        "position": [
+          0,
+          300
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d3_1",
+        "position": [
+          100,
+          300
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d3_2",
+        "position": [
+          200,
+          300
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d3_3",
+        "position": [
+          300,
+          300
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "d0_0",
+          "d0_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_1",
+          "d0_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_2",
+          "d0_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_0",
+          "d1_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_1",
+          "d1_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_2",
+          "d1_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_0",
+          "d2_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_1",
+          "d2_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_2",
+          "d2_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d3_0",
+          "d3_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d3_1",
+          "d3_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d3_2",
+          "d3_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_0",
+          "d1_0"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_1",
+          "d1_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_2",
+          "d1_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_3",
+          "d1_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_0",
+          "d2_0"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_1",
+          "d2_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_2",
+          "d2_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_3",
+          "d2_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_0",
+          "d3_0"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_1",
+          "d3_1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_2",
+          "d3_2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2_3",
+          "d3_3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "product",
+    "spins": "duduududduduudud"
+  },
+  "times": [
+    0.0,
+    100
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [],
+    "realizations": 1,
+    "seed": 0
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": null,
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "pulses",
+      "duration": 100,
+      "points": 201,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "4 × 4 Néel quench, $J = 10$ MHz on all 24 bonds. On this bipartite lattice the Néel state satisfies every bond classically; the quantum flip-flops $\\tfrac J2(S_i^+S_j^- + \\mathrm{h.c.})$ melt it.",
+          "position": [
+            30,
+            -230
+          ],
+          "targets": []
+        },
+        {
+          "text": "Short times:$$\\langle S^z_i\\rangle \\approx \\pm\\tfrac12\\left[1 - 2z_i(\\pi Jt)^2\\right]$$Corners ($z=2$) melt slowest, then edges ($z=3$), then the four inner dots ($z=4$).",
+          "position": [
+            -340,
+            330
+          ],
+          "targets": [
+            "d3_0",
+            "d2_0",
+            "d2_1"
+          ]
+        },
+        {
+          "text": "Bonds view: $H = -J\\sum_b P_S^{(b)}$ plus a Zeeman term, both conserved, so$$\\textstyle\\sum_b P_S^{(b)}(t) = 24\\times\\tfrac12 = 12$$exactly: a bond gains singlet weight only at the expense of others.",
+          "position": [
+            380,
+            60
+          ],
+          "targets": [
+            [
+              "d1_2",
+              "d1_3"
+            ]
+          ]
+        },
+        {
+          "text": "The ground state is a total singlet (Lieb & Mattis 1962) with more singlet weight, $\\sum_b P_S^{(b)} > 12$. Energy is conserved, so the quench never reaches it.",
+          "position": [
+            30,
+            360
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

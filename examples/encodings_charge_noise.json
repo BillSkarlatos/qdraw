@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "chain-2",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "d0",
+        "position": [
+          0.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          -0.0,
+          -0.0,
+          -0.0025
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0001
+      },
+      {
+        "id": "d1",
+        "position": [
+          100.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0025
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0001
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "d0",
+          "d1"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.02
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "logical",
+    "bits": "0"
+  },
+  "times": [
+    0.0,
+    100.02682908177961
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [
+      {
+        "type": "charge_noise",
+        "sqrt_psd_1hz": 1.0,
+        "exponent": 1.0,
+        "f_min": 1e-09,
+        "f_max": 0.01,
+        "correlation_length": 100.0
+      }
+    ],
+    "realizations": 40,
+    "seed": 0
+  },
+  "frame": {
+    "type": "rotating",
+    "frequency": {
+      "d0": 8.32776573692,
+      "d1": 8.46772818628
+    },
+    "rwa": true,
+    "secular": true
+  },
+  "observables": [],
+  "circuit": {
+    "qasm": "qubit[1] q; ry(pi/2) q[0];",
+    "encoding": "st",
+    "qubits": null,
+    "t0": 0.0
+  },
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "notes": [
+        {
+          "text": "Singlet–triplet qubit: $|0\\rangle = |S\\rangle$, $|1\\rangle = |T_0\\rangle$. The RY is resonant exchange, $J(t) = w\\,[1 + \\cos(2\\pi f t + \\phi)]$ with $f = \\Delta E_z \\approx 140$ MHz.",
+          "position": [
+            -340,
+            70
+          ],
+          "targets": [
+            "d0",
+            "d1"
+          ]
+        },
+        {
+          "text": "Charge noise moves both: the dots by 0.1 MHz/µeV, the exchange by $\\delta J/J = (d\\ln J/d\\varepsilon)\\,\\delta\\varepsilon$ with $d\\ln J/d\\varepsilon = 0.02$/µeV.",
+          "position": [
+            -70,
+            -210
+          ],
+          "targets": [
+            [
+              "d0",
+              "d1"
+            ]
+          ]
+        },
+        {
+          "text": "One environment for every encoding: $\\sqrt{S_\\varepsilon(1\\,\\mathrm{Hz})} = 1\\,\\mu\\mathrm{eV}/\\sqrt{\\mathrm{Hz}}$, 1/f up to 10 MHz, 100 nm correlation length. The script compares LD, ST and EO gate errors.",
+          "position": [
+            170,
+            70
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "triangles",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "a0",
+        "position": [
+          0,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "a1",
+        "position": [
+          200,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "a2",
+        "position": [
+          100,
+          -173
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b0",
+        "position": [
+          500,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b1",
+        "position": [
+          700,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b2",
+        "position": [
+          600,
+          -173
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "a0",
+          "a1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "a1",
+          "a2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "a2",
+          "a0"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b0",
+          "b1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b1",
+          "b2"
+        ],
+        "J": 0.006,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b2",
+          "b0"
+        ],
+        "J": 0.006,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "singlets",
+    "pairs": [
+      [
+        "a0",
+        "a1"
+      ],
+      [
+        "b1",
+        "b2"
+      ]
+    ],
+    "others": "d",
+    "spins": "dddddd"
+  },
+  "times": [
+    0.0,
+    500
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [],
+    "realizations": 1,
+    "seed": 0
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": null,
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "pulses",
+      "duration": 500,
+      "points": 251,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "Equilateral, $J = 10$ MHz: no arrangement satisfies all three bonds (frustration). Since$$H = \\tfrac J2\\left(S_{\\rm tot}^2 - \\tfrac94\\right) - \\tfrac34J,$$the singlet on a0–a1 never moves: every $S_{\\rm tot} = \\tfrac12$ state has the same energy, $-\\tfrac32J.$",
+          "position": [
+            -330,
+            60
+          ],
+          "targets": [
+            [
+              "a0",
+              "a1"
+            ]
+          ]
+        },
+        {
+          "text": "Isosceles, $J' = 6$ MHz on b1–b2 and b2–b0: the degeneracy splits by $J - J'$ and the singlet resonates between the weak bonds. On b1–b2,$$P_S = \\tfrac58 + \\tfrac38\\cos 2\\pi(J-J')t,$$a period of 250 ns.",
+          "position": [
+            620,
+            60
+          ],
+          "targets": [
+            [
+              "b1",
+              "b2"
+            ],
+            [
+              "b2",
+              "b0"
+            ]
+          ]
+        },
+        {
+          "text": "Anderson (1973) proposed that such resonating singlets (RVB) replace Néel order on the triangular lattice.",
+          "position": [
+            220,
+            -330
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

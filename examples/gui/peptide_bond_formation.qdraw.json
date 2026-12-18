@@ -1,0 +1,310 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "peptide-bond",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "C",
+        "position": [
+          0,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "O",
+        "position": [
+          400,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "H",
+        "position": [
+          400,
+          300
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "N",
+        "position": [
+          0,
+          300
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "C",
+          "O"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "O",
+          "H"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "H",
+          "N"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "N",
+          "C"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "singlets",
+    "pairs": [
+      [
+        "C",
+        "O"
+      ],
+      [
+        "H",
+        "N"
+      ]
+    ],
+    "others": "d",
+    "spins": "dddd"
+  },
+  "times": [
+    0.0,
+    250
+  ],
+  "schedule": {
+    "instructions": [
+      {
+        "type": "exchange",
+        "dots": [
+          "C",
+          "O"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 200,
+            "start": 0.02,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "H",
+          "N"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 200,
+            "start": 0.02,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "O",
+          "H"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 200,
+            "start": 0.0,
+            "stop": 0.02
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "N",
+          "C"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 200,
+            "start": 0.0,
+            "stop": 0.02
+          }
+        ]
+      }
+    ]
+  },
+  "noise": {
+    "sources": [],
+    "realizations": 1,
+    "seed": 0
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": null,
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "pulses",
+      "duration": 250,
+      "points": 251,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "Peptide bond formation, R–COOH + H$_2$N–R′ → R–CO–NH–R′ + H$_2$O, as a valence-bond model. A covalent bond is an electron pair in a singlet (Heitler–London), so each dot holds one bonding electron and the Bonds view shows $P_S = \\tfrac14 - \\langle\\mathbf S_i\\cdot\\mathbf S_j\\rangle$.",
+          "position": [
+            -330,
+            -150
+          ],
+          "targets": [
+            "C",
+            "N"
+          ]
+        },
+        {
+          "text": "Breaking C–O and H–N: $J_b(1-s)$. Forming N–C (the peptide bond) and O–H (water): $J_b\\,s$. Here $s = t/T$, $J_b = 20$ MHz, $T = 200$ ns.",
+          "position": [
+            75,
+            105
+          ],
+          "targets": [
+            [
+              "C",
+              "O"
+            ],
+            [
+              "H",
+              "N"
+            ],
+            [
+              "N",
+              "C"
+            ],
+            [
+              "O",
+              "H"
+            ]
+          ]
+        },
+        {
+          "text": "Ground energy along the way:$$E_0(s) = -J_b\\left[1 + \\sqrt{1-3s(1-s)}\\right]$$a barrier of $J_b/2$ at $s = \\tfrac12$, where both bond patterns resonate equally, as in London's 1929 valence-bond treatment of H + H$_2$.",
+          "position": [
+            -330,
+            200
+          ],
+          "targets": []
+        },
+        {
+          "text": "Slow ramps ($T \\gg 1/J_b = 50$ ns): the singlets follow, $P_S(\\mathrm{N{-}C}) \\to 1$ (0.9998 at $T = 200$ ns). Sudden ($T \\ll 1/J_b$): nothing moves and $P_S(\\mathrm{N{-}C}) = |\\langle \\mathrm{CO,NH}|\\mathrm{NC,OH}\\rangle|^2 = \\tfrac14$. Set the four ramps to 2 ns to see it.",
+          "position": [
+            80,
+            370
+          ],
+          "targets": []
+        },
+        {
+          "text": "Why planar: the resonance O=C–N ↔ $\\mathrm{O^-{-}C{=}N^+}$ gives C–N about 40 % double-bond character, 1.32–1.33 Å long (single 1.47 Å, double 1.27 Å), with a 15–20 kcal/mol rotation barrier. $\\mathrm{C}_\\alpha$, C, O, N, H and $\\mathrm{C}_\\alpha$ share one plane, the constraint behind Pauling, Corey and Branson's α-helix (1951).\nWhy trans ($\\omega \\approx 180^\\circ$): it keeps the two $\\mathrm{C}_\\alpha$ apart. Only about 0.03 % of peptide bonds are cis, except before a proline, where about 5 % are.",
+          "position": [
+            470,
+            -150
+          ],
+          "targets": []
+        },
+        {
+          "text": "What the spin model leaves out: charges and lone pairs ($\\mathrm{O^-{-}C{=}N^+}$ puts 4 π electrons on 3 atoms, not one spin per site), geometry, and the real mechanism: N attacks the carbonyl C through a tetrahedral intermediate, and in cells the ribosome catalyses it.",
+          "position": [
+            470,
+            250
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "ghz-2x3",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "d0_0",
+        "position": [
+          0,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.0125
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d0_1",
+        "position": [
+          100,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.0075
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d0_2",
+        "position": [
+          200,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.0025
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_2",
+        "position": [
+          200,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0025
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_1",
+        "position": [
+          100,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0075
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1_0",
+        "position": [
+          0,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0125
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "d0_0",
+          "d0_1"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_1",
+          "d0_2"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_0",
+          "d1_1"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1_1",
+          "d1_2"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_0",
+          "d1_0"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_1",
+          "d1_1"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d0_2",
+          "d1_2"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "product",
+    "spins": "dddddd"
+  },
+  "times": [
+    0.0,
+    200.0
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [
+      {
+        "type": "quasistatic_frequency",
+        "sigma": 0.00011253953951963828,
+        "dots": null,
+        "correlation": null,
+        "correlation_length": null
+      }
+    ],
+    "realizations": 20,
+    "seed": 4
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": {
+    "qasm": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[6] q;\nh q[0];\ncx q[0], q[1];\ncx q[1], q[2];\ncx q[2], q[3];\ncx q[3], q[4];\ncx q[4], q[5];\n",
+    "encoding": "ld",
+    "qubits": [
+      "d0_0",
+      "d0_1",
+      "d0_2",
+      "d1_2",
+      "d1_1",
+      "d1_0"
+    ],
+    "t0": 0.0
+  },
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "circuit",
+      "duration": 200.0,
+      "points": 201,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "6-qubit GHZ: $H$ on $q_0$, then CNOTs along the snake $q_0\\to q_1\\to\\cdots\\to q_5$ give $\\tfrac1{\\sqrt2}(|000000\\rangle + |111111\\rangle)$. Gates act on coupled neighbours only, so the path follows the couplings.",
+          "position": [
+            -370,
+            -40
+          ],
+          "targets": [
+            "d0_0",
+            "d1_0"
+          ]
+        },
+        {
+          "text": "Local fields step by 5 mT along the snake, so neighbouring qubits differ by $|\\Delta E_z| = 140$ MHz $\\gg J$, as the adiabatic CZ needs.",
+          "position": [
+            290,
+            -20
+          ],
+          "targets": [
+            [
+              "d0_2",
+              "d1_2"
+            ]
+          ]
+        },
+        {
+          "text": "Quasi-static noise, $T_2^* = 2\\,\\mu$s: an idle GHZ state sums $N$ random phases, so its coherence decays as $e^{-N(t/T_2^*)^2}$, and its dephasing time is $T_2^*/\\sqrt N$.",
+          "position": [
+            -20,
+            190
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,479 @@
+{
+ "id": "GaAs",
+ "name": "Gallium arsenide",
+ "kind": "binary",
+ "structure": "zinc blende",
+ "notes": [
+  "Single conduction-band minimum at Gamma (no valley degeneracy): the L and X minima lie about 0.3 eV and 0.46 eV higher.",
+  "Every stable Ga and As isotope carries nuclear spin 3/2, so hyperfine dephasing is strong; nuclear parameters are not in the provided sources and are not included yet.",
+  "Values marked with a temperature are quoted at that temperature; band parameters without one are T = 0 K values (Vurgaftman 2001)."
+ ],
+ "parameters": {
+  "lattice_constant": {
+   "value": 5.65325,
+   "unit": "angstrom",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "temperature": 300,
+   "note": "a(T) = 5.65325 + 3.88e-5 (T - 300) angstrom",
+   "alternatives": [
+    {
+     "value": 5.6533,
+     "unit": "angstrom",
+     "source": "adachi1985",
+     "where": "Table I",
+     "temperature": 300
+    },
+    {
+     "value": 5.6533,
+     "unit": "angstrom",
+     "source": "adachi1987",
+     "where": "Table I",
+     "temperature": 300
+    },
+    {
+     "value": 5.6533,
+     "unit": "angstrom",
+     "source": "adachi1992",
+     "where": "Sec. 2.1, p. 4",
+     "temperature": 300
+    }
+   ]
+  },
+  "lattice_thermal_coefficient": {
+   "value": 3.88e-05,
+   "unit": "angstrom/K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "density": {
+   "value": 5.317,
+   "unit": "g/cm3",
+   "source": "adachi1992",
+   "where": "p. 13 (computed from the lattice constant)",
+   "temperature": 300,
+   "note": "Matches 4 M(GaAs) / (N_A a^3) = 5.3176 g/cm3.",
+   "alternatives": [
+    {
+     "value": 5.36,
+     "unit": "g/cm3",
+     "source": "adachi1985",
+     "where": "Table I",
+     "temperature": 300,
+     "note": "Older tabulated value; Adachi 1985 also quotes Weisberg and Blanc's 5.316 g/cm3 (Table I, footnote d)."
+    }
+   ]
+  },
+  "band_gap_gamma": {
+   "value": 1.519,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I; Sec. III A",
+   "temperature": 0,
+   "note": "Varshni: Eg(T) = Eg(0) - alpha T^2 / (T + beta)",
+   "alternatives": [
+    {
+     "value": 1.424,
+     "unit": "eV",
+     "source": "adachi1985",
+     "where": "Table II",
+     "temperature": 300
+    },
+    {
+     "value": 1.42,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table I",
+     "temperature": 300
+    }
+   ]
+  },
+  "varshni_alpha_gamma": {
+   "value": 0.5405,
+   "unit": "meV/K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "varshni_beta_gamma": {
+   "value": 204.0,
+   "unit": "K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "band_gap_l": {
+   "value": 1.815,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "temperature": 0,
+   "alternatives": [
+    {
+     "value": 1.73,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table I",
+     "temperature": 300
+    }
+   ]
+  },
+  "varshni_alpha_l": {
+   "value": 0.605,
+   "unit": "meV/K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "varshni_beta_l": {
+   "value": 204.0,
+   "unit": "K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "band_gap_x": {
+   "value": 1.981,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "temperature": 0,
+   "alternatives": [
+    {
+     "value": 1.91,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table I",
+     "temperature": 300
+    }
+   ]
+  },
+  "varshni_alpha_x": {
+   "value": 0.46,
+   "unit": "meV/K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "varshni_beta_x": {
+   "value": 204.0,
+   "unit": "K",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "spin_orbit_splitting": {
+   "value": 0.341,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "alternatives": [
+    {
+     "value": 0.34,
+     "unit": "eV",
+     "source": "adachi1985",
+     "where": "Table II (E0 + Delta0 - E0 = 1.765 - 1.425)",
+     "temperature": 300
+    },
+    {
+     "value": 0.34,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table I",
+     "temperature": 300
+    }
+   ]
+  },
+  "kane_energy": {
+   "value": 28.8,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "note": "E_P, from the ESR analysis of Hermann and Weisbuch adopted by Vurgaftman et al."
+  },
+  "remote_band_f": {
+   "value": -1.94,
+   "unit": "1",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "note": "F, remote-band contribution to the electron mass (Eq. 2.15)."
+  },
+  "electron_mass": {
+   "value": 0.067,
+   "unit": "m0",
+   "source": "vurgaftman2001",
+   "where": "Table I; Sec. III A",
+   "temperature": 0,
+   "note": "Band-edge mass; 0.0635 at 300 K.",
+   "alternatives": [
+    {
+     "value": 0.067,
+     "unit": "m0",
+     "source": "adachi1985",
+     "where": "Table II"
+    },
+    {
+     "value": 0.0636,
+     "unit": "m0",
+     "source": "adachi1992",
+     "where": "Sec. 6.4 (magnetophonon data)",
+     "temperature": 300
+    }
+   ]
+  },
+  "luttinger_gamma1": {
+   "value": 6.98,
+   "unit": "1",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "luttinger_gamma2": {
+   "value": 2.06,
+   "unit": "1",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "luttinger_gamma3": {
+   "value": 2.93,
+   "unit": "1",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "split_off_mass": {
+   "value": 0.172,
+   "unit": "m0",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "alternatives": [
+    {
+     "value": 0.15,
+     "unit": "m0",
+     "source": "adachi1985",
+     "where": "Table II"
+    }
+   ]
+  },
+  "valence_band_offset": {
+   "value": -0.8,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "note": "Valence-band maximum on Vurgaftman's absolute scale, for heterostructure offsets."
+  },
+  "deformation_potential_ac": {
+   "value": -7.17,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "note": "Conduction-band hydrostatic deformation potential (Vurgaftman's sign convention)."
+  },
+  "deformation_potential_av": {
+   "value": -1.16,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I"
+  },
+  "deformation_potential_b": {
+   "value": -2.0,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "alternatives": [
+    {
+     "value": -1.7,
+     "unit": "eV",
+     "source": "adachi1985",
+     "where": "Table III"
+    }
+   ]
+  },
+  "deformation_potential_d": {
+   "value": -4.8,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table I",
+   "alternatives": [
+    {
+     "value": -4.55,
+     "unit": "eV",
+     "source": "adachi1985",
+     "where": "Table III"
+    }
+   ]
+  },
+  "acoustic_deformation_potential_electron": {
+   "value": 6.8,
+   "unit": "eV",
+   "source": "adachi1985",
+   "where": "Table III (intravalley, Gamma valley)",
+   "note": "Electron-acoustic-phonon coupling, the quantity used in phonon-limited relaxation."
+  },
+  "elastic_c11": {
+   "value": 118.8,
+   "unit": "GPa",
+   "source": "adachi1985",
+   "where": "Table I",
+   "temperature": 300,
+   "alternatives": [
+    {
+     "value": 122.1,
+     "unit": "GPa",
+     "source": "vurgaftman2001",
+     "where": "Table I",
+     "note": "Table I prints 1221 with unit GPa; the value is in kbar, i.e. 122.1 GPa."
+    }
+   ]
+  },
+  "elastic_c12": {
+   "value": 53.8,
+   "unit": "GPa",
+   "source": "adachi1985",
+   "where": "Table I",
+   "temperature": 300,
+   "alternatives": [
+    {
+     "value": 56.6,
+     "unit": "GPa",
+     "source": "vurgaftman2001",
+     "where": "Table I",
+     "note": "Printed as 566 (kbar)."
+    }
+   ]
+  },
+  "elastic_c44": {
+   "value": 59.4,
+   "unit": "GPa",
+   "source": "adachi1985",
+   "where": "Table I",
+   "temperature": 300,
+   "alternatives": [
+    {
+     "value": 60.0,
+     "unit": "GPa",
+     "source": "vurgaftman2001",
+     "where": "Table I",
+     "note": "Printed as 600 (kbar)."
+    }
+   ]
+  },
+  "dielectric_static": {
+   "value": 13.18,
+   "unit": "1",
+   "source": "adachi1985",
+   "where": "Table IV",
+   "temperature": 300,
+   "note": "Decreases on cooling (Adachi 1992, Sec. 5.1); no low-temperature value in these sources.",
+   "alternatives": [
+    {
+     "value": 13.18,
+     "unit": "1",
+     "source": "adachi1992",
+     "where": "Table 5.1, p. 66",
+     "temperature": 300
+    }
+   ]
+  },
+  "dielectric_high_frequency": {
+   "value": 10.89,
+   "unit": "1",
+   "source": "adachi1985",
+   "where": "Table IV",
+   "temperature": 300,
+   "alternatives": [
+    {
+     "value": 10.89,
+     "unit": "1",
+     "source": "adachi1992",
+     "where": "Table 5.1, p. 66",
+     "temperature": 300
+    }
+   ]
+  },
+  "piezoelectric_e14": {
+   "value": -0.16,
+   "unit": "C/m2",
+   "source": "adachi1985",
+   "where": "Table IV",
+   "alternatives": [
+    {
+     "value": 0.16,
+     "unit": "C/m2",
+     "source": "adachi1992",
+     "where": "Table 5.3, p. 70",
+     "note": "Magnitude only."
+    }
+   ]
+  },
+  "piezoelectric_d14": {
+   "value": -2.69e-12,
+   "unit": "m/V",
+   "source": "adachi1985",
+   "where": "Table IV",
+   "alternatives": [
+    {
+     "value": 2.69e-12,
+     "unit": "m/V",
+     "source": "adachi1992",
+     "where": "Table 5.3, p. 70",
+     "note": "Magnitude only."
+    }
+   ]
+  },
+  "lo_phonon_energy": {
+   "value": 36.25,
+   "unit": "meV",
+   "source": "adachi1985",
+   "where": "Table I"
+  },
+  "to_phonon_energy": {
+   "value": 33.29,
+   "unit": "meV",
+   "source": "adachi1985",
+   "where": "Table I"
+  },
+  "frohlich_coupling": {
+   "value": 0.068,
+   "unit": "1",
+   "source": "adachi1985",
+   "where": "Table IV (Gamma valley)"
+  },
+  "donor_binding_energy": {
+   "value": 5.2,
+   "unit": "meV",
+   "source": "adachi1985",
+   "where": "Table IV (Gamma valley)"
+  },
+  "exciton_rydberg": {
+   "value": 4.7,
+   "unit": "meV",
+   "source": "adachi1985",
+   "where": "Table IV",
+   "alternatives": [
+    {
+     "value": 4.7,
+     "unit": "meV",
+     "source": "adachi1992",
+     "where": "Table 8.1, p. 155",
+     "temperature": 1.4
+    }
+   ]
+  },
+  "exciton_bohr_radius": {
+   "value": 115.0,
+   "unit": "angstrom",
+   "source": "adachi1985",
+   "where": "Table IV"
+  },
+  "electron_g_factor": {
+   "value": -0.44,
+   "unit": "1",
+   "source": "weisbuch1977",
+   "where": "abstract (optically detected CESR)",
+   "temperature": 4,
+   "note": "Bulk conduction-band value; it rises to about -0.30 at 280 K (Oestreich et al. 1996). Confinement and AlGaAs penetration make |g| smaller in GaAs/AlGaAs dots, so set the dot g directly when you have a measured value. The 8-band k.p estimate from the Vurgaftman parameters is -0.32 (see Material.g_factor_kp).",
+   "alternatives": [
+    {
+     "value": -0.44,
+     "unit": "1",
+     "source": "oestreich1996",
+     "where": "abstract",
+     "temperature": 4
+    }
+   ]
+  }
+ }
+}

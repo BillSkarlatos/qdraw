@@ -1,0 +1,418 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "ring-12",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "d0",
+        "position": [
+          0,
+          -193
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1",
+        "position": [
+          97,
+          -167
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d2",
+        "position": [
+          167,
+          -97
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d3",
+        "position": [
+          193,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d4",
+        "position": [
+          167,
+          97
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d5",
+        "position": [
+          97,
+          167
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d6",
+        "position": [
+          0,
+          193
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d7",
+        "position": [
+          -97,
+          167
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d8",
+        "position": [
+          -167,
+          97
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d9",
+        "position": [
+          -193,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d10",
+        "position": [
+          -167,
+          -97
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d11",
+        "position": [
+          -97,
+          -167
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "d0",
+          "d1"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d1",
+          "d2"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d2",
+          "d3"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d3",
+          "d4"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d4",
+          "d5"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d5",
+          "d6"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d6",
+          "d7"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d7",
+          "d8"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d8",
+          "d9"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d9",
+          "d10"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d10",
+          "d11"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "d11",
+          "d0"
+        ],
+        "J": 0.01,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "product",
+    "spins": "uddddddddddd"
+  },
+  "times": [
+    0.0,
+    200
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [],
+    "realizations": 1,
+    "seed": 0
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": null,
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "pulses",
+      "duration": 200,
+      "points": 201,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "One flipped spin in the ferromagnet $|{\\downarrow\\cdots\\downarrow}\\rangle$ is a magnon:$$H|j\\rangle = -J|j\\rangle + \\tfrac J2\\left(|j{-}1\\rangle + |j{+}1\\rangle\\right),$$so $\\varepsilon(k) = J(\\cos k - 1)$ with $J = 10$ MHz.",
+          "position": [
+            60,
+            -330
+          ],
+          "targets": [
+            "d0"
+          ]
+        },
+        {
+          "text": "From one dot,\n$\\langle S^z_n\\rangle = -\\tfrac12 + J_n(2\\pi Jt)^2$\n(Bessel function, $n$ dots away)\nwhile the ring still looks infinite.",
+          "position": [
+            -100,
+            -55
+          ],
+          "targets": []
+        },
+        {
+          "text": "The two fronts move at $v_{\\max} = 2\\pi J$ dots per ns and meet here at $t \\approx 6/(2\\pi J) \\approx 95$ ns, then interfere.",
+          "position": [
+            60,
+            250
+          ],
+          "targets": [
+            "d6"
+          ]
+        }
+      ]
+    }
+  }
+}

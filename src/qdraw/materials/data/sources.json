@@ -1,0 +1,32 @@
+{
+ "vurgaftman2001": {
+  "citation": "I. Vurgaftman, J. R. Meyer, and L. R. Ram-Mohan, \"Band parameters for III-V compound semiconductors and their alloys\", J. Appl. Phys. 89, 5815 (2001)",
+  "doi": "10.1063/1.1368156",
+  "provided": true
+ },
+ "adachi1985": {
+  "citation": "S. Adachi, \"GaAs, AlAs, and AlxGa1-xAs: Material parameters for use in research and device applications\", J. Appl. Phys. 58, R1 (1985)",
+  "doi": "10.1063/1.336070",
+  "provided": true
+ },
+ "adachi1987": {
+  "citation": "S. Adachi, \"Band gaps and refractive indices of AlGaAsSb, GaInAsSb, and InPAsSb: Key properties for a variety of the 2-4 um optoelectronic device applications\", J. Appl. Phys. 61, 4869 (1987)",
+  "doi": "10.1063/1.338352",
+  "provided": true
+ },
+ "adachi1992": {
+  "citation": "S. Adachi, Physical Properties of III-V Semiconductor Compounds: InP, InAs, GaAs, GaP, InGaAs, and InGaAsP (Wiley, New York, 1992)",
+  "isbn": "0-471-57329-9",
+  "provided": true
+ },
+ "weisbuch1977": {
+  "citation": "C. Weisbuch and C. Hermann, \"Optical detection of conduction-electron spin resonance in GaAs, Ga1-xInxAs, and Ga1-xAlxAs\", Phys. Rev. B 15, 816 (1977)",
+  "doi": "10.1103/PhysRevB.15.816",
+  "provided": false
+ },
+ "oestreich1996": {
+  "citation": "M. Oestreich, S. Hallstein, A. P. Heberle, K. Eberl, E. Bauser, and W. W. Ruhle, \"Temperature and density dependence of the electron Lande g factor in semiconductors\", Phys. Rev. B 53, 7911 (1996)",
+  "doi": "10.1103/PhysRevB.53.7911",
+  "provided": false
+ }
+}

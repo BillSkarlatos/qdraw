@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QDraw</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23B7791F'/%3E%3Cpath d='M16 23V9m-5 5 5-5 5 5' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="brand">QDraw</span>
+    <div class="group" role="group" aria-label="File">
+      <button id="btn-new" title="Start a new schematic">New</button>
+      <button id="btn-open" title="Open a .qdraw.json file (Ctrl+O)">Open…</button>
+      <button id="btn-save" title="Save as .qdraw.json (Ctrl+S)">Save</button>
+      <input id="file-input" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="group" role="toolbar" aria-label="Tools">
+      <button class="tool" data-tool="select" aria-pressed="true" title="Select, move, probe (S)">Select <kbd>S</kbd></button>
+      <button class="tool palette" data-tool="dot" draggable="true" title="Place dots: click the grid or drag this onto it (D)">
+        <svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 14V6M7 9l3-3 3 3"/></svg>Dot <kbd>D</kbd></button>
+      <button class="tool" data-tool="wire" title="Couple two dots: drag from one to the other (W)">
+        <svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><path class="wire" d="M2 10h16M10 5v10"/></svg>Couple <kbd>W</kbd></button>
+      <button class="tool" data-tool="note" title="Add a note: click a dot, a coupling or empty grid. LaTeX between $...$ (N)">
+        <svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><path class="note-glyph" d="M3 4h14v9H9l-4 4v-4H3z"/></svg>Note <kbd>N</kbd></button>
+      <button class="tool" data-tool="delete" title="Delete by clicking (X)">Delete <kbd>X</kbd></button>
+      <button id="btn-stamp" aria-haspopup="dialog" title="Place a whole lattice">Lattice…</button>
+    </div>
+    <div class="group" role="group" aria-label="History">
+      <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="btn-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    </div>
+    <div class="group" role="group" aria-label="Run">
+      <button id="btn-run" class="primary" title="Run the simulation (Ctrl+Enter)">Run</button>
+      <button id="btn-stop" disabled title="Stop the running simulation">Stop</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <section id="stage" aria-label="Schematic">
+      <svg id="canvas" tabindex="0" aria-label="Schematic canvas">
+        <defs>
+          <pattern id="grid-minor" width="25" height="25" patternUnits="userSpaceOnUse">
+            <circle cx="0" cy="0" r="1.1" class="grid-dot"/>
+          </pattern>
+          <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+            <rect width="100" height="100" fill="url(#grid-minor)"/>
+            <path d="M100 0H0V100" class="grid-line"/>
+          </pattern>
+        </defs>
+        <rect x="-100000" y="-100000" width="200000" height="200000" fill="url(#grid-major)"/>
+        <g id="layer-groups"></g>
+        <g id="layer-couplings"></g>
+        <g id="layer-leaders"></g>
+        <g id="layer-dots"></g>
+        <g id="layer-notes"></g>
+        <line id="rubber" class="rubber" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>
+      </svg>
+      <p id="hint">Drag a dot onto the grid, or place a whole lattice. Couple dots by dragging from one to another with the couple tool.</p>
+      <p id="scale" aria-hidden="true"></p>
+    </section>
+
+    <aside id="side" aria-label="Properties and run setup">
+      <section id="props"></section>
+      <section id="setup"></section>
+    </aside>
+
+    <section id="bottom">
+      <div class="tabs" role="tablist" aria-label="Panels">
+        <button role="tab" id="tab-btn-pulses" aria-controls="tab-pulses" aria-selected="true">Pulses</button>
+        <button role="tab" id="tab-btn-circuit" aria-controls="tab-circuit" aria-selected="false">Circuit</button>
+        <button role="tab" id="tab-btn-results" aria-controls="tab-results" aria-selected="false">Results</button>
+      </div>
+      <div id="tab-pulses" role="tabpanel" aria-labelledby="tab-btn-pulses"></div>
+      <div id="tab-circuit" role="tabpanel" aria-labelledby="tab-btn-circuit" hidden></div>
+      <div id="tab-results" role="tabpanel" aria-labelledby="tab-btn-results" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="stamp-dialog" aria-labelledby="stamp-title">
+    <form method="dialog" id="stamp-form">
+      <h2 id="stamp-title">Place a lattice</h2>
+      <label>Shape
+        <select name="kind">
+          <option value="chain">Chain</option><option value="ring">Ring</option>
+          <option value="ladder">Ladder (2 × n)</option><option value="square">Square</option>
+          <option value="triangular">Triangular</option>
+        </select>
+      </label>
+      <label data-for="chain ring ladder">Dots per row <input name="n" type="number" min="1" max="40" value="4"></label>
+      <label data-for="square triangular">Rows <input name="rows" type="number" min="1" max="10" value="2"></label>
+      <label data-for="square triangular">Columns <input name="cols" type="number" min="1" max="10" value="3"></label>
+      <label>Spacing (nm) <input name="spacing" type="number" min="10" step="5" value="100"></label>
+      <label>Exchange J (MHz) <input name="J" type="number" step="any" value="0"></label>
+      <p class="note">Large lattices are slow to simulate: each dot doubles the state size.</p>
+      <div class="actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="ok" class="primary">Place lattice</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/katex/katex.min.js"></script>
+  <script src="/static/katex/auto-render.min.js"></script>
+  <script src="/static/model.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

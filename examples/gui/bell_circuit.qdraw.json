@@ -1,0 +1,412 @@
+{
+  "schema_version": "0.3",
+  "device": {
+    "name": "bell_circuit",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "d0",
+        "position": [
+          0.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.0075
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 2e-05
+      },
+      {
+        "id": "d1",
+        "position": [
+          100.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.0025
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 2e-05
+      },
+      {
+        "id": "d2",
+        "position": [
+          200.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0025
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 2e-05
+      },
+      {
+        "id": "d3",
+        "position": [
+          300.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0075
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 2e-05
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "d0",
+          "d1"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.02
+      },
+      {
+        "dots": [
+          "d1",
+          "d2"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.02
+      },
+      {
+        "dots": [
+          "d2",
+          "d3"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.02
+      }
+    ]
+  },
+  "initial_state": {
+    "type": "logical",
+    "bits": "00"
+  },
+  "times": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    16.0,
+    18.0,
+    20.0,
+    22.0,
+    24.0,
+    26.0,
+    28.0,
+    30.0,
+    32.0,
+    34.0,
+    36.0,
+    38.0,
+    40.0,
+    42.0,
+    44.0,
+    46.0,
+    48.0,
+    50.0,
+    52.0,
+    54.0,
+    56.0,
+    58.0,
+    60.0,
+    62.0,
+    64.0,
+    66.0,
+    68.0,
+    70.0,
+    72.0,
+    74.0,
+    76.0,
+    78.0,
+    80.0,
+    82.0,
+    84.0,
+    86.0,
+    88.0,
+    90.0,
+    92.0,
+    94.0,
+    96.0,
+    98.0,
+    100.0,
+    102.0,
+    104.0,
+    106.0,
+    108.0,
+    110.0,
+    112.0,
+    114.0,
+    116.0,
+    118.0,
+    120.0,
+    122.0,
+    124.0,
+    126.0,
+    128.0,
+    130.0,
+    132.0,
+    134.0,
+    136.0,
+    138.0,
+    140.0,
+    142.0,
+    144.0,
+    146.0,
+    148.0,
+    150.0,
+    152.0,
+    154.0,
+    156.0,
+    158.0,
+    160.0,
+    162.0,
+    164.0,
+    166.0,
+    168.0,
+    170.0,
+    172.0,
+    174.0,
+    176.0,
+    178.0,
+    180.0,
+    182.0,
+    184.0,
+    186.0,
+    188.0,
+    190.0,
+    192.0,
+    194.0,
+    196.0,
+    198.0,
+    200.0
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [
+      {
+        "type": "charge_noise",
+        "sqrt_psd_1hz": 0.5,
+        "exponent": 1.0,
+        "f_min": 1e-09,
+        "f_max": 0.001,
+        "correlation_length": 100.0
+      },
+      {
+        "type": "quasistatic_frequency",
+        "sigma": 4.5015815807855306e-05,
+        "dots": null,
+        "correlation": null,
+        "correlation_length": null
+      }
+    ],
+    "realizations": 20,
+    "seed": 3
+  },
+  "frame": {
+    "type": "rotating",
+    "frequency": {
+      "d0": 8.18780328756,
+      "d1": 8.32776573692,
+      "d2": 8.46772818628,
+      "d3": 8.60769063564
+    },
+    "rwa": true,
+    "secular": true
+  },
+  "observables": [
+    {
+      "name": "sz[d0]",
+      "terms": [
+        {
+          "coeff": [
+            0.5,
+            0.0
+          ],
+          "ops": {
+            "d0": "Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sz[d1]",
+      "terms": [
+        {
+          "coeff": [
+            0.5,
+            0.0
+          ],
+          "ops": {
+            "d1": "Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sz[d2]",
+      "terms": [
+        {
+          "coeff": [
+            0.5,
+            0.0
+          ],
+          "ops": {
+            "d2": "Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sz[d3]",
+      "terms": [
+        {
+          "coeff": [
+            0.5,
+            0.0
+          ],
+          "ops": {
+            "d3": "Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "P0[q0]",
+      "terms": [
+        {
+          "coeff": [
+            0.5,
+            0.0
+          ],
+          "ops": {}
+        },
+        {
+          "coeff": [
+            -0.5,
+            0.0
+          ],
+          "ops": {
+            "d0": "Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "P0[q1]",
+      "terms": [
+        {
+          "coeff": [
+            0.5,
+            0.0
+          ],
+          "ops": {}
+        },
+        {
+          "coeff": [
+            -0.5,
+            0.0
+          ],
+          "ops": {
+            "d1": "Z"
+          }
+        }
+      ]
+    }
+  ],
+  "circuit": {
+    "qasm": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[2] q;\nh q[0];\ncx q[0], q[1];\n",
+    "encoding": "ld",
+    "qubits": null,
+    "t0": 0.0
+  },
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "circuit",
+      "points": 101,
+      "tail": 0,
+      "notes": [
+        {
+          "text": "Bell circuit: $H$ on $q_0$, then CNOT, gives $\\tfrac{1}{\\sqrt2}(|00\\rangle + |11\\rangle)$, with $|0\\rangle = |{\\downarrow}\\rangle$ on each dot (LD qubits).",
+          "position": [
+            -360,
+            80
+          ],
+          "targets": [
+            "d0",
+            "d1"
+          ]
+        },
+        {
+          "text": "CNOT $= (I\\otimes H)\\,\\mathrm{CZ}\\,(I\\otimes H)$. The CZ is an exchange pulse with $J \\ll |\\Delta E_z| = 140$ MHz (local fields 5 mT apart), so it only shifts the phase of $|{\\uparrow\\downarrow}\\rangle$ and $|{\\downarrow\\uparrow}\\rangle$.",
+          "position": [
+            -40,
+            -220
+          ],
+          "targets": [
+            [
+              "d0",
+              "d1"
+            ]
+          ]
+        },
+        {
+          "text": "Noise: 1/f charge noise on dots and couplings, quasi-static offsets with $T_2^* = 5\\,\\mu$s, 20 realizations. The status bar shows the circuit fidelity; d2 and d3 stay idle.",
+          "position": [
+            190,
+            80
+          ],
+          "targets": [
+            "d2",
+            "d3"
+          ]
+        }
+      ]
+    }
+  }
+}

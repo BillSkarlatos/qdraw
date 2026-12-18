@@ -1,0 +1,231 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "chain-2",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "d0",
+        "position": [
+          0.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          -0.0,
+          -0.0,
+          -0.005
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "d1",
+        "position": [
+          100.0,
+          0.0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "d0",
+          "d1"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "logical",
+    "bits": "00"
+  },
+  "times": [
+    0.0,
+    200.0
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [
+      {
+        "type": "one_over_f",
+        "amplitude": 2.4816827537328677e-09,
+        "f_min": 1e-09,
+        "f_max": 0.01,
+        "exponent": 1.0,
+        "dots": null,
+        "correlation": null,
+        "correlation_length": 150.0
+      }
+    ],
+    "realizations": 60,
+    "seed": 0
+  },
+  "frame": {
+    "type": "rotating",
+    "frequency": {
+      "d0": 8.257784512239999,
+      "d1": 8.53770941096
+    },
+    "rwa": true,
+    "secular": true
+  },
+  "observables": [
+    {
+      "name": "P00",
+      "terms": [
+        {
+          "coeff": [
+            0.25,
+            0.0
+          ],
+          "ops": {}
+        },
+        {
+          "coeff": [
+            0.25,
+            0.0
+          ],
+          "ops": {
+            "d0": "Z"
+          }
+        },
+        {
+          "coeff": [
+            0.25,
+            0.0
+          ],
+          "ops": {
+            "d1": "Z"
+          }
+        },
+        {
+          "coeff": [
+            0.25,
+            0.0
+          ],
+          "ops": {
+            "d0": "Z",
+            "d1": "Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "P11",
+      "terms": [
+        {
+          "coeff": [
+            0.25,
+            0.0
+          ],
+          "ops": {}
+        },
+        {
+          "coeff": [
+            -0.25,
+            0.0
+          ],
+          "ops": {
+            "d0": "Z"
+          }
+        },
+        {
+          "coeff": [
+            -0.25,
+            0.0
+          ],
+          "ops": {
+            "d1": "Z"
+          }
+        },
+        {
+          "coeff": [
+            0.25,
+            0.0
+          ],
+          "ops": {
+            "d0": "Z",
+            "d1": "Z"
+          }
+        }
+      ]
+    }
+  ],
+  "circuit": {
+    "qasm": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[2] q;\nh q[0];\ncx q[0], q[1];\n",
+    "encoding": "ld",
+    "qubits": null,
+    "t0": 0.0
+  },
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "labels": {
+      "d0": "Q1",
+      "d1": "Q2"
+    },
+    "gui": {
+      "notes": [
+        {
+          "text": "Bell circuit compiled to native pulses in the qubit frame. The script sweeps quasi-static $T_2^*$ and 1/f noise and prints the circuit fidelity.",
+          "position": [
+            -340,
+            70
+          ],
+          "targets": [
+            "d0",
+            "d1"
+          ]
+        },
+        {
+          "text": "A gradient puts the dots $\\Delta E_z \\approx 280$ MHz apart, so the CZ is an adiabatic exchange pulse with $J \\ll \\Delta E_z$.",
+          "position": [
+            -70,
+            -210
+          ],
+          "targets": [
+            [
+              "d0",
+              "d1"
+            ]
+          ]
+        },
+        {
+          "text": "1/f noise, $S(f) \\propto 1/f$ from 1 Hz to 10 MHz, rms 0.2 MHz, correlated over 150 nm. Noise slower than one shot acts like a quasi-static offset.",
+          "position": [
+            170,
+            70
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

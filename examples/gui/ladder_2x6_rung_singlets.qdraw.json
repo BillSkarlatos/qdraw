@@ -1,0 +1,502 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "ladder-2x6",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "t0",
+        "position": [
+          0,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t1",
+        "position": [
+          100,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t2",
+        "position": [
+          200,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t3",
+        "position": [
+          300,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t4",
+        "position": [
+          400,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t5",
+        "position": [
+          500,
+          0
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b0",
+        "position": [
+          0,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b1",
+        "position": [
+          100,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b2",
+        "position": [
+          200,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b3",
+        "position": [
+          300,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b4",
+        "position": [
+          400,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "b5",
+        "position": [
+          500,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "t0",
+          "b0"
+        ],
+        "J": 0.02,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t1",
+          "b1"
+        ],
+        "J": 0.02,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t2",
+          "b2"
+        ],
+        "J": 0.02,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t3",
+          "b3"
+        ],
+        "J": 0.02,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t4",
+          "b4"
+        ],
+        "J": 0.02,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t5",
+          "b5"
+        ],
+        "J": 0.02,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t0",
+          "t1"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t1",
+          "t2"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t2",
+          "t3"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t3",
+          "t4"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t4",
+          "t5"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b0",
+          "b1"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b1",
+          "b2"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b2",
+          "b3"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b3",
+          "b4"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "b4",
+          "b5"
+        ],
+        "J": 0.005,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "singlets",
+    "pairs": [
+      [
+        "t0",
+        "b0"
+      ],
+      [
+        "t1",
+        "b1"
+      ],
+      [
+        "t2",
+        "b2"
+      ],
+      [
+        "t3",
+        "b3"
+      ],
+      [
+        "t4",
+        "b4"
+      ],
+      [
+        "t5",
+        "b5"
+      ]
+    ],
+    "others": "d",
+    "spins": "dddddddddddd"
+  },
+  "times": [
+    0.0,
+    100
+  ],
+  "schedule": {
+    "instructions": []
+  },
+  "noise": {
+    "sources": [],
+    "realizations": 1,
+    "seed": 0
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": null,
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "pulses",
+      "duration": 100,
+      "points": 401,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "Two-leg ladder: the rungs ($J_r = 20$ MHz) start as singlets, the legs have $J_l = 5$ MHz. For $J_l = 0$ this is the exact ground state; the legs only dress it. Open the Bonds view.",
+          "position": [
+            130,
+            -230
+          ],
+          "targets": []
+        },
+        {
+          "text": "To first order in $x = J_l/J_r$, legs create triplet pairs on neighbouring rungs:$$1-P_S \\approx n\\,\\tfrac34x^2\\sin^2(2\\pi J_r t)$$with $n$ neighbouring rungs (1 at the ends, 2 inside).",
+          "position": [
+            -350,
+            -40
+          ],
+          "targets": [
+            [
+              "t0",
+              "b0"
+            ],
+            [
+              "t1",
+              "b1"
+            ]
+          ]
+        },
+        {
+          "text": "Spin gap to the lowest triplet (Reigrotzki, Tsunetsugu & Rice 1994):$$\\Delta/J_r = 1 - x + \\tfrac12x^2 + \\tfrac14x^3$$$\\approx 0.79\\,J_r$ here; about $0.5\\,J$ when legs and rungs are equal.",
+          "position": [
+            160,
+            170
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}

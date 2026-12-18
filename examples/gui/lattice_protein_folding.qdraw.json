@@ -1,0 +1,525 @@
+{
+  "schema_version": "0.4",
+  "device": {
+    "name": "hp-folding",
+    "magnetic_field": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "dots": [
+      {
+        "id": "t1",
+        "position": [
+          0,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.01
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t2",
+        "position": [
+          100,
+          -73
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          -0.005
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t3",
+        "position": [
+          200,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t4",
+        "position": [
+          300,
+          -73
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      },
+      {
+        "id": "t5",
+        "position": [
+          400,
+          100
+        ],
+        "g": 2.0,
+        "local_field": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "frequency_offset": 0.0,
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "couplings": [
+      {
+        "dots": [
+          "t1",
+          "t2"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t1",
+          "t3"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t2",
+          "t3"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t2",
+          "t4"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t3",
+          "t4"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t3",
+          "t5"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      },
+      {
+        "dots": [
+          "t4",
+          "t5"
+        ],
+        "J": 0.0,
+        "dm_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "charge_sensitivity": 0.0
+      }
+    ],
+    "material": null
+  },
+  "initial_state": {
+    "type": "product",
+    "spins": "-----"
+  },
+  "times": [
+    0.0,
+    1500.0
+  ],
+  "schedule": {
+    "instructions": [
+      {
+        "type": "drive",
+        "targets": {
+          "t1": [
+            1.0,
+            0.0
+          ]
+        },
+        "frequency": 8.11782206288,
+        "phase": 0.0,
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.01,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "drive",
+        "targets": {
+          "t2": [
+            1.0,
+            0.0
+          ]
+        },
+        "frequency": 8.257784512239999,
+        "phase": 0.0,
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.01,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "drive",
+        "targets": {
+          "t3": [
+            1.0,
+            0.0
+          ]
+        },
+        "frequency": 8.3977469616,
+        "phase": 0.0,
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.01,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "drive",
+        "targets": {
+          "t4": [
+            1.0,
+            0.0
+          ]
+        },
+        "frequency": 8.53770941096,
+        "phase": 0.0,
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.01,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "drive",
+        "targets": {
+          "t5": [
+            1.0,
+            0.0
+          ]
+        },
+        "frequency": 8.67767186032,
+        "phase": 0.0,
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.01,
+            "stop": 0.0
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t1",
+          "t2"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.0025
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t1",
+          "t3"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.0075
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t2",
+          "t3"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.015
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t2",
+          "t4"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.0075
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t3",
+          "t4"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.015
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t3",
+          "t5"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.0075
+          }
+        ]
+      },
+      {
+        "type": "exchange",
+        "dots": [
+          "t4",
+          "t5"
+        ],
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": 0.0025
+          }
+        ]
+      },
+      {
+        "type": "detuning",
+        "dot": "t1",
+        "t0": 0.0,
+        "waveform": [
+          {
+            "type": "ramp",
+            "duration": 1500.0,
+            "start": 0.0,
+            "stop": -0.005
+          }
+        ]
+      }
+    ]
+  },
+  "noise": {
+    "sources": [],
+    "realizations": 1,
+    "seed": 0
+  },
+  "frame": {
+    "type": "lab"
+  },
+  "observables": [],
+  "circuit": null,
+  "compiler": {
+    "single_qubit": null,
+    "two_qubit": null,
+    "qubit_frequencies": null,
+    "drive_crosstalk": {}
+  },
+  "layout": {
+    "gui": {
+      "mode": "pulses",
+      "duration": 1500.0,
+      "points": 151,
+      "tail": 0,
+      "bits": "",
+      "notes": [
+        {
+          "text": "Lattice-protein folding by quantum annealing. In the HP model (Lau & Dill 1989) a chain of hydrophobic (H) and polar (P) beads walks on a square lattice, and each contact between non-bonded H beads lowers the energy by $\\varepsilon$. Sequence: HPPHPPH.",
+          "position": [
+            -400,
+            -255
+          ],
+          "targets": []
+        },
+        {
+          "text": "One dot per turn: ↑ ($z = +1$) turns left, ↓ ($z = -1$) turns right; the first bond points along $+x$. With ±90° turns only, a chain of up to 8 beads can clash only by closing a square.",
+          "position": [
+            -400,
+            -95
+          ],
+          "targets": [
+            "t1",
+            "t2"
+          ]
+        },
+        {
+          "text": "A U-turn is a contact, $C_{i,i+3} = \\tfrac12(1+z_{i+1}z_{i+2})$. Three equal turns close a square, $O_{i,i+4} = \\tfrac14(1+z_{i+1}z_{i+2})(1+z_{i+2}z_{i+3})$, two-body because $z^2 = 1$. With $\\lambda = 3\\varepsilon$,$$E = -\\varepsilon(C_{03} + C_{36}) + \\lambda\\textstyle\\sum_i O_{i,i+4}$$is $\\sum c_{ij}z_iz_j$ + const with $c = \\tfrac14, \\tfrac34, \\tfrac32$: all antiferromagnetic.",
+          "position": [
+            520,
+            -240
+          ],
+          "targets": [
+            [
+              "t2",
+              "t3"
+            ],
+            [
+              "t3",
+              "t4"
+            ]
+          ]
+        },
+        {
+          "text": "Local fields 5 mT apart give $|\\Delta E_z| \\ge 140$ MHz $\\gg J$, so exchange acts as $J S^z_iS^z_j = \\tfrac J4 z_iz_j$: $J_{ij} = 4c_{ij}u$ with $u = \\varepsilon = 2.5$ MHz, i.e. 2.5, 7.5 and 15 MHz.",
+          "position": [
+            520,
+            -40
+          ],
+          "targets": [
+            [
+              "t3",
+              "t5"
+            ],
+            [
+              "t4",
+              "t5"
+            ]
+          ]
+        },
+        {
+          "text": "Anneal, $s = t/T$, $T = 1.5\\,\\mu$s: drives $A(1-s)\\,S^x$ with $A = 10$ MHz, starting in their ground state $|{-x}\\rangle$; exchange $s\\,J_{ij}$. A detuning ramp to $-5$ MHz on t1 makes the first turn left, picking one of two mirror images. Minimum gap 1.7 MHz.",
+          "position": [
+            -400,
+            30
+          ],
+          "targets": [
+            "t1"
+          ]
+        },
+        {
+          "text": "Ground state ↑↑↓↑↑ = LLRLL: two H–H contacts, $E = -2\\varepsilon$, and the H beads form the core.$$\\begin{array}{ccccc} \\mathrm{P}_5 & - & \\mathrm{P}_4 & & \\\\ | & & | & & \\\\ \\mathbf{H}_6 & \\cdots & \\mathbf{H}_3 & - & \\mathrm{P}_2 \\\\ & & \\vdots & & | \\\\ & & \\mathbf{H}_0 & - & \\mathrm{P}_1 \\end{array}$$Spins view: $\\langle S^z\\rangle \\to +\\tfrac12$ (L) or $-\\tfrac12$ (R); this run folds with probability 0.93. With straight steps allowed the HP model reaches the same $-2\\varepsilon$.",
+          "position": [
+            80,
+            165
+          ],
+          "targets": []
+        },
+        {
+          "text": "Real proteins have 20 amino acids, side chains and solvent, in 3D; the HP model keeps only the hydrophobic collapse. Perdomo-Ortiz et al. (2012) annealed lattice folds (Miyazawa–Jernigan energies, the 6-residue PSVKMA) on a D-Wave device with up to 81 qubits.",
+          "position": [
+            520,
+            80
+          ],
+          "targets": []
+        }
+      ]
+    }
+  }
+}
