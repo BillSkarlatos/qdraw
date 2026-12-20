@@ -1,0 +1,26 @@
+# Changelog
+
+- **0.11.3.** The README is now a short front page: install, a first example and noise in brief. The rest moved to linked pages in `docs/`: tutorials, editor guide, physics model, examples, performance, materials and development. A new noise-modelling page gives every source with its math, Python and editor use, correlations, and four worked examples. The changelog moved here.
+- **0.11.2.**
+  - A real double-click on a dot now cycles its spin. The browser never sent the event, because the first click redraws the dot; the editor now counts presses instead.
+  - The status line no longer wraps onto a second row, which moved the canvas under the pointer.
+  - Results with three views no longer push the chart off screen.
+  - `qdraw run` prepares editor files the way the editor does.
+  - The README has been rewritten.
+- **0.11.1.** Lattice-protein folding example: the HP model, encoded with two-body terms only, folded by quantum annealing on five dots. MIT licence.
+- **0.11.** Bond physics in the editor: singlet starts on couplings, ramp pulses, and singlet-probability traces. Nine annotated editor examples, including a valence-bond model of peptide bond formation.
+- **0.10.** Notes: text boxes with LaTeX that point at dots and couplings.
+- **0.9.1.** Dark purple theme.
+- **0.9.** The MPS backend handles rings, ladders and 2D lattices (SWAP gates, automatic dot order) and T1/Tφ (quantum trajectories).
+- **0.8.** MPS (TEBD) backend: chains of 60–100 dots in about a minute.
+- **0.7.2.** The editor's Stop button works on Windows: every request body is read before replying.
+- **0.7.1.**
+  - T1 relaxes to the ground state for g < 0.
+  - Short ST pulses use whole modulation periods.
+  - jsonschema is a core dependency.
+  - Cancel stops any run, and T1/Tφ runs are 3–13× faster.
+  - The editor refuses requests from other websites.
+  - Files with a byte-order mark load.
+- **0.7.** Sourced material database (GaAs) and full support for negative g-factors.
+- **0.6.** Exact speed-ups: symmetry sectors and batched realizations.
+- **0.5.** The drag-and-drop schematic editor.

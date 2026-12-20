@@ -17,7 +17,7 @@ from .simulation import SCHEMA_VERSION, Simulation, schema, validate_document
 from .states import LogicalState, ProductState, SingletPairs, StateVector
 from .waveforms import Constant, Gaussian, Hann, Ramp, Samples, Waveform
 
-__version__ = "0.11.2"
+__version__ = "0.11.3"
 
 
 def simulate(sim: Simulation, backend: str | Backend = "scipy", *, seed: int | None = None,

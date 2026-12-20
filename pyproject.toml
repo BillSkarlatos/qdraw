@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qdraw"
-version = "0.11.2"
+version = "0.11.3"
 description = "Open-source simulator for spin qubits in quantum-dot arrays: Heisenberg chains and lattices, ideal and noisy dynamics."
 readme = "README.md"
 requires-python = ">=3.10"
