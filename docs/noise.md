@@ -69,7 +69,7 @@ qd.QuasiStaticFrequency(7.5e-4, dots=["d0"], correlation_length=100)
 A detuning $\delta f_i(t)$ with one-sided spectrum $S(f) = A/f^\alpha$ on $[f_{\min}, f_{\max}]$ (default 1 Hz to 1 MHz, $\alpha = 1$). Frequencies are in GHz, so $A$ is in GHz$^{1+\alpha}$.
 
 - **Synthesis.** Each realization synthesizes a fresh trace for the run's length, and the total power $\int S\,df$ is kept exactly.
-- **Slow part.** Spectral content below the run's frequency resolution ($\approx 1/T_{\rm run}$) can't vary within one run, so it enters as an exact quasi-static offset.
+- **Grid.** Each trace is one stretch of a periodic signal 8 times as long as the run, sampled at 8 $f_{\max}$ or faster and interpolated linearly. Content below $1/(16\,T_{\rm run})$ barely varies within the run, so it enters as an exact quasi-static offset. Echo decay then matches the filter-function integral (see [the worked example](#ramsey-and-hahn-echo-quasi-static-against-1f)).
 - **Setting it by size.** `from_sigma` picks the amplitude that gives a total rms `sigma` over the band.
 
 ```python
@@ -191,12 +191,12 @@ static, pink = qd.QuasiStaticFrequency(sigma), qd.OneOverF.from_sigma(sigma, f_m
 
 | Free time 2τ | Ramsey, static | Ramsey, 1/f | Echo, static | Echo, 1/f |
 |---|---|---|---|---|
-| 200 ns | 0.55 | 0.55 | 0.99 | 0.99 |
-| 600 ns | 0.07 | 0.02 | 0.99 | 0.87 |
-| 1200 ns | 0.03 | 0.03 | 0.99 | 0.43 |
-| 2000 ns | 0.03 | 0.07 | 0.99 | 0.11 |
+| 200 ns | 0.55 | 0.59 | 0.99 | 0.99 |
+| 600 ns | 0.07 | 0.00 | 0.99 | 0.86 |
+| 1200 ns | 0.03 | 0.04 | 0.99 | 0.43 |
+| 2000 ns | 0.03 | 0.04 | 0.99 | 0.13 |
 
-- **Ramsey.** Both sources decay at the same rate; what is left near 0.03 is the sampling noise of 300 realizations.
+- **Ramsey.** Both sources decay at the same rate; the differences, and what is left near 0.03, are the sampling noise of 300 realizations.
 - **Echo, static noise.** The π pulse reverses a static detuning exactly, so the echo keeps the coherence at any delay.
 - **Echo, 1/f noise.** Only the components slower than about $1/(2\tau)$ cancel, so the echo decays as the delay grows into the band.
 

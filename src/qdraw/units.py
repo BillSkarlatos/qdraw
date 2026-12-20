@@ -31,7 +31,7 @@ import math
 
 import numpy as np
 
-MU_B_OVER_H = 13.996244936  # Bohr magneton / Planck constant, GHz/T (CODATA 2018)
+MU_B_OVER_H = 13.9962449171  # Bohr magneton / Planck constant, GHz/T (CODATA 2022)
 TWO_PI = 2.0 * math.pi
 
 

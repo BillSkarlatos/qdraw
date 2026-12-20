@@ -29,8 +29,15 @@ How QDraw is built, how it is tested, and what comes next.
 
 ## Validation
 
-`tests/` holds 279 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 44 checks (needs `npm install jsdom`).
+`tests/` holds 351 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 44 checks (needs `npm install jsdom`).
 
+- **Physics against independent references (72 tests).** The three `test_physics_*.py` files take every expected value from a textbook formula or from matrices built in the test with numpy, never from qdraw.
+  - *Hamiltonian.* μ_B/h matches CODATA. The full lab-frame Hamiltonian, with non-symmetric g-tensors, local fields, offsets, exchange and DM terms (one pair in reversed order), equals a Kronecker-product build to 10⁻¹². Evolution matches the matrix exponential.
+  - *Single spin.* Larmor precession about gᵀB for a tilted, anisotropic g. The lab-frame drive, with a complex crosstalk weight, phase, detuning and trapezoid envelope, matches `solve_ivp` to 10⁻⁷. The off-resonant Rabi formula holds for both signs of g. Five pulse shapes rotate by 2π × area. Drive phase sets the rotation axis. Free precession under a detuning pulse has the right sign. Landau–Zener sweeps give exp(−π²Ω²/r) to 10⁻³.
+  - *Exchange.* The SWAP oscillation with a Zeeman difference, S–T₀ precession with exchange, and DM rotating the exchange axis follow their closed forms to 10⁻⁹. The Ising limit gives the CPHASE phases. Dimer, triangle and 4-ring spectra match their total-spin formulas. An engineered chain transfers a spin perfectly, and fails without the diagonal exchange correction. Energy, S_z and S² are conserved when they should be, and S² is not with a gradient or DM. Singlet, correlation and projector observables match their definitions.
+  - *Noise.* Ramsey and Hahn-echo decay under 1/f noise follow the filter-function integral. An echo removes quasi-static noise but not Markovian dephasing. Quasi-static exchange noise gives the SWAP error (1 − e^(−π²σ²/2))/2, and charge noise reaches J and f through its sensitivities with the right size. A driven spin with T1 and Tφ reaches the optical-Bloch steady state, on and off resonance, to 10⁻⁶.
+  - *Circuits.* Random 2- and 3-qubit LD circuits, read out in Z, X and Y, match an independent state-vector simulator to 5 × 10⁻⁵, the residual error of exchange CZ pulses at a finite gradient.
+  - *Sensitivity.* Each of these faults fails at least one test: the old 1/f grid, a flipped DM sign, a flipped RWA phase sign, and a dephasing rate twice too large.
 - **Phase 1 (94 tests).** Pauli algebra; analytic SWAP, Rabi and π pulses; a brute-force 5-spin chain; S_z conservation; lab versus rotating frames; quasi-static Ramsey decay and exchange-noise damping; T1, Tφ and T2; QuTiP agreement to 2×10⁻⁶; IR round-trips.
 - **Circuits, ideal.** Four mixed circuits and a 3-dot GHZ reach the ideal output with 1 − F < 10⁻⁷.
 - **Circuits, controls.** Removing the virtual-Z bookkeeping breaks fidelity, and halving the exchange area drops F below 0.9. Infidelity grows as the CZ shortens (less adiabatic). Scheduling of `delay`, `barrier` and crosstalk targets is checked, and noise lowers fidelity.

@@ -36,7 +36,7 @@ QDraw needs Python 3.10 or newer. From the project folder:
 python -m venv .venv
 .venv/bin/pip install -e .                 # Windows: .venv\Scripts\pip install -e .
 .venv/bin/pip install -e ".[test,plot]"    # optional: pytest, qutip, matplotlib
-.venv/bin/python -m pytest                 # 279 tests, about two and a half minutes
+.venv/bin/python -m pytest                 # 351 tests, about three and a half minutes
 ```
 
 The core needs only numpy, scipy and jsonschema. The editor uses the Python standard library and bundled files (KaTeX for LaTeX), so it works offline.

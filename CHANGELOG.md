@@ -1,5 +1,10 @@
 # Changelog
 
+- **0.11.4.**
+  - 72 physics tests that check against independent references: textbook formulas and numpy-built Hamiltonians. They cover the Hamiltonian, single-spin dynamics, exchange and many-body physics, noise, and random circuits (see [Development](docs/development.md#validation)).
+  - 1/f and charge-noise traces are now synthesized on a periodic window of 8 run lengths (was 2), sampled at 8 f_max (was 4). Before, the linear interpolation lost up to a third of the power near f_max, and runs shorter than about 1/(4 f_max) saw all of it as static, so short echoes came out too coherent. Echo decay now follows the filter-function integral.
+  - μ_B/h updated from CODATA 2018 to CODATA 2022 (13.9962449171 GHz/T, a change of 1.4 × 10⁻⁹).
+  - A charge-noise test compared traces with a relative tolerance where they cross zero; it now compares against the trace scale.
 - **0.11.3.** The README is now a short front page: install, a first example and noise in brief. The rest moved to linked pages in `docs/`: tutorials, editor guide, physics model, examples, performance, materials and development. A new noise-modelling page gives every source with its math, Python and editor use, correlations, and four worked examples. The changelog moved here.
 - **0.11.2.**
   - A real double-click on a dot now cycles its spin. The browser never sent the event, because the first click redraws the dot; the editor now counts presses instead.

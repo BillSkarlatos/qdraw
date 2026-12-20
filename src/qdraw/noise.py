@@ -174,10 +174,17 @@ def _band_power(f_lo: np.ndarray, f_hi: np.ndarray, exponent: float) -> np.ndarr
 class SpectralGrid:
     """Discretization of S(f) = f^-alpha on [f_min, f_max] for a run of length ``duration``.
 
-    Frequencies below 1/(4 duration) form one quasi-static offset; the rest are
-    synthesized on a periodic window of twice the run, each bin carrying the
-    exact integrated power of its band. Total variance is exact.
+    Frequencies below 1/(16 duration) form one quasi-static offset; the rest are
+    synthesized on a periodic window of eight times the run, each bin carrying the
+    exact integrated power of its band. Total variance is exact. The window length
+    keeps bins narrow enough that slow noise still varies within short runs, and
+    sampling at 8 f_max or faster keeps the linearly interpolated trace's spectrum
+    within 10 % of S(f) up to f_max. Echo decay then follows the filter-function
+    integral (tests/test_physics_noise.py).
     """
+
+    WINDOW = 8.0        # periodic window / run length
+    OVERSAMPLE = 8.0    # samples per 1/f_max
 
     dt: float
     n_points: int
@@ -189,9 +196,9 @@ class SpectralGrid:
     def build(cls, f_min: float, f_max: float, exponent: float, duration: float) -> SpectralGrid:
         if duration <= 0:
             return cls(1.0, 1, 2, float(_band_power(f_min, f_max, exponent)), np.zeros(0))
-        length = 2.0 * duration
+        length = cls.WINDOW * duration
         df = 1.0 / length
-        m = 1 << int(np.ceil(np.log2(max(length * 4.0 * f_max, 8.0))))
+        m = 1 << int(np.ceil(np.log2(max(length * cls.OVERSAMPLE * f_max, 8.0))))
         dt = length / m
         k = np.arange(1, m // 2)
         lo = np.maximum((k - 0.5) * df, f_min)
@@ -224,7 +231,7 @@ class OneOverF:
 
     Units: f in GHz, frequency noise in GHz, so amplitude is in GHz^(1+alpha)
     (GHz^2 for alpha = 1). The band [f_min, f_max] defaults to 1 Hz - 1 MHz.
-    Spectral content below the run's resolution enters as a quasi-static offset.
+    Spectral content below 1/(16 run length) enters as a quasi-static offset (see SpectralGrid).
     """
 
     amplitude: float | dict[str, float]

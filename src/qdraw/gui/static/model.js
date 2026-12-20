@@ -23,7 +23,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  const MU_B_OVER_H = 13.996244936;   // GHz/T
+  const MU_B_OVER_H = 13.9962449171;   // GHz/T (CODATA 2022, as units.py)
   const SCHEMA_VERSION = "0.3";
   const SNAP = 25;                      // nm
   const GAUSS_AREA = 0.25 * Math.sqrt(2 * Math.PI) * 0.9544997361036416;  // area / (A T), sigma = T/4

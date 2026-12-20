@@ -234,7 +234,8 @@ def test_charge_noise_scales_through_sensitivities():
     t = np.linspace(0, 200, 41)
     f_trace, j_trace = r.frequency_traces["d0"](t), r.exchange_traces[("d0", "d1")](t)
     assert "d1" not in r.frequency_traces
-    assert np.allclose(f_trace / 2e-4, j_trace / 0.03, rtol=1e-3)           # same eps(t), different sensitivity
+    eps_dot, eps_bond = f_trace / 2e-4, j_trace / 0.03                         # same eps(t), different sensitivity
+    assert np.max(abs(eps_dot - eps_bond)) < 1e-4 * np.max(abs(eps_bond))   # vs the scale: eps crosses zero
 
 
 def test_charge_noise_variance_matches_spec():
