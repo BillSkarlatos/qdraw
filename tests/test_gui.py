@@ -343,9 +343,11 @@ def test_materials_endpoint(server):
     code, _, body = call(server, "/api/materials")
     data = json.loads(body)
     assert code == 200 and data["generic_g"] == 2.0
-    (gaas,) = data["materials"]
+    gaas, inas, ingaas = data["materials"]
     assert gaas["id"] == "GaAs" and gaas["g_factor"] == -0.44 and gaas["sources"]
-    assert json.loads(call(server, "/api/info")[2])["materials"] == ["GaAs"]
+    assert inas["id"] == "InAs" and inas["g_factor"] == -14.7 and inas["sources"]
+    assert ingaas["id"] == "InGaAs(x=0.53)" and ingaas["g_factor"] == -4.07 and "InP" in ingaas["name"]
+    assert json.loads(call(server, "/api/info")[2])["materials"] == ["GaAs", "InAs", "InGaAs"]
 
 
 def test_load_upgrades_old_files():

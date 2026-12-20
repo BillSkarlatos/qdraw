@@ -29,8 +29,14 @@ How QDraw is built, how it is tested, and what comes next.
 
 ## Validation
 
-`tests/` holds 351 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 44 checks (needs `npm install jsdom`).
+`tests/` holds 376 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 45 checks (needs `npm install jsdom`).
 
+- **InAs and InGaAs (25 tests).** `test_materials_inas_ingaas.py` compares computed values with numbers printed in sources they were not computed from.
+  - *InAs.* Lattice constants agree across three sources. The density follows from the lattice constant. Room-temperature Γ, L and X gaps match Adachi 1987. k·p reproduces m* and comes within 0.1 of the measured g, and d14 = e14 / c44.
+  - *Alloy end points and bowing.* The end points are the binaries at every temperature, and bowing follows Vurgaftman's Table XIII.
+  - *In0.53Ga0.47As.* It is lattice-matched to InP. It reproduces Vurgaftman's anchors (E_g = 816 meV, m* = 0.043, E_P = 25.3 eV, Alavi's Luttinger set) and Adachi 1992's column (elastic and dielectric constants, Fröhlich, e14, d14, density). Its 300 K gap lies within Adachi's eight expressions. The g-factor model, which was not fitted to InGaAs, predicts −4.05 against −4.070 and −4.04 measured.
+  - *Devices.* Devices, documents and circuits run with each material.
+  - *Sensitivity.* A wrong bowing sign, Luttinger parameters interpolated linearly, or a linearly interpolated g each fails a test.
 - **Physics against independent references (72 tests).** The three `test_physics_*.py` files take every expected value from a textbook formula or from matrices built in the test with numpy, never from qdraw.
   - *Hamiltonian.* μ_B/h matches CODATA. The full lab-frame Hamiltonian, with non-symmetric g-tensors, local fields, offsets, exchange and DM terms (one pair in reversed order), equals a Kronecker-product build to 10⁻¹². Evolution matches the matrix exponential.
   - *Single spin.* Larmor precession about gᵀB for a tilted, anisotropic g. The lab-frame drive, with a complex crosstalk weight, phase, detuning and trapezoid envelope, matches `solve_ivp` to 10⁻⁷. The off-resonant Rabi formula holds for both signs of g. Five pulse shapes rotate by 2π × area. Drive phase sets the rotation axis. Free precession under a detuning pulse has the right sign. Landau–Zener sweeps give exp(−π²Ω²/r) to 10⁻³.

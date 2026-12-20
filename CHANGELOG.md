@@ -1,5 +1,10 @@
 # Changelog
 
+- **0.12.0.**
+  - New materials: InAs (Vurgaftman 2001 Table III, Adachi 1987 and 1992; measured g = −14.7) and the alloy In_x Ga₁₋ₓ As at any composition (`InGaAs` is In0.53Ga0.47As, lattice-matched to InP, g = −4.070 measured; `InGaAs(x=0.2)` and so on for others). The alloy model uses Vurgaftman's Table XIII bowing parameters, hole-mass bowing for the Luttinger parameters, temperature-independent gap bowing, d14 = e14 / c44, and a k·p g-factor with an interpolated remote-band correction. All three materials appear in the editor's material menu.
+  - GaAs values re-checked against the source tables; none changed.
+  - 25 new tests compare the new materials with values printed in the sources (see [Development](docs/development.md#validation)).
+  - Generated provenance pages `docs/materials-InAs.md` and `docs/materials-InGaAs.md`.
 - **0.11.4.**
   - 72 physics tests that check against independent references: textbook formulas and numpy-built Hamiltonians. They cover the Hamiltonian, single-spin dynamics, exchange and many-body physics, noise, and random circuits (see [Development](docs/development.md#validation)).
   - 1/f and charge-noise traces are now synthesized on a periodic window of 8 run lengths (was 2), sampled at 8 f_max (was 4). Before, the linear interpolation lost up to a third of the power near f_max, and runs shorter than about 1/(4 f_max) saw all of it as static, so short echoes came out too coherent. Echo decay now follows the filter-function integral.

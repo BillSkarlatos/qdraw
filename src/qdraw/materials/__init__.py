@@ -7,18 +7,22 @@ were checked against it ("alternatives"). Derived quantities (Varshni gap, k.p
 electron mass and g-factor, effective Rydberg, dot size from the orbital energy,
 sound velocities) are computed here from the stored parameters, never stored.
 
-Adding a material means adding a JSON file; alloys are built from two end
-members and bowing parameters with :class:`Alloy`.
+Adding a material means adding a JSON file. An alloy is a JSON file of kind
+"alloy" naming two end members, bowing parameters and measured values at given
+compositions; :class:`Alloy` builds the material at any composition.
 
     >>> gaas = get("GaAs")
     >>> gaas.g_factor, gaas.larmor_per_tesla       # -0.44, 6.16 GHz/T
     >>> gaas.band_gap(300), gaas["electron_mass"].cite()
+    >>> get("InGaAs").g_factor                      # In0.53Ga0.47As, lattice-matched to InP: -4.07
+    >>> get("InGaAs(x=0.2)").band_gap(4)            # any composition
 """
 
 from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from importlib import resources
@@ -125,6 +129,8 @@ class Material:
         """Varshni gap in eV: Eg(T) = Eg(0) - alpha T^2 / (T + beta)."""
         valley = valley.lower()
         eg = self.value(f"band_gap_{valley}")
+        if temperature == 0:
+            return eg
         alpha = self.value(f"varshni_alpha_{valley}") * 1e-3
         beta = self.value(f"varshni_beta_{valley}")
         return eg - alpha * temperature ** 2 / (temperature + beta)
@@ -230,14 +236,59 @@ class Material:
         }
 
 
+def _bowing(entry) -> dict:
+    """A bowing entry as a dict: (C, source, where) tuples are accepted too."""
+    if isinstance(entry, dict):
+        return entry
+    c, source, where = entry
+    return {"value": c, "source": source, "where": where}
+
+
+def _g_kp(eg: float, delta: float, ep: float) -> float:
+    """Roth's 8-band k.p conduction-band g-factor."""
+    return 2.0 - (2.0 / 3.0) * ep * delta / (eg * (eg + delta))
+
+
+class AlloyMaterial(Material):
+    """A material at one alloy composition. Band gaps at temperature T bow the end members' gaps at T."""
+
+    def __init__(self, data: dict, alloy: "Alloy", x: float):
+        super().__init__(data)
+        self.alloy, self.x = alloy, x
+
+    def band_gap(self, temperature: float = 0.0, valley: str = "gamma") -> float:
+        a, b, x = self.alloy.a, self.alloy.b, self.x
+        c = self.alloy.bowing_value(f"band_gap_{valley.lower()}")
+        return x * a.band_gap(temperature, valley) + (1 - x) * b.band_gap(temperature, valley) - x * (1 - x) * c
+
+    def to_markdown(self) -> str:
+        bib = bibliography()
+        rows = ["## Bowing parameters", "", "| Parameter | C | Unit | Source | Where | Other values |", "|---|---|---|---|---|---|"]
+        for group in (self.alloy.bowing, self.alloy.hole_bowing):
+            for key, e in group.items():
+                e = _bowing(e)
+                alts = "; ".join(f"{a['value']:g} ({a['source']}, {a['where']})" for a in e.get("alternatives", []))
+                rows.append(f"| `{key}` | {e['value']:g} | {e.get('unit', '')} | {e['source']} | {e['where']} | {alts} |")
+        used = {_bowing(e)["source"] for g in (self.alloy.bowing, self.alloy.hole_bowing) for e in g.values()}
+        used |= {a["source"] for g in (self.alloy.bowing, self.alloy.hole_bowing) for e in g.values()
+                 for a in _bowing(e).get("alternatives", [])}
+        refs = [f"- **{k}**: {bib[k]['citation']}" for k in sorted(used)]
+        return super().to_markdown() + "\n".join(["", *rows, "", *refs, ""])
+
+
 @dataclass
 class Alloy:
     """A_x B_(1-x) C from two end members: Q(x) = x Q_A + (1 - x) Q_B - x (1 - x) C_Q.
 
-    ``bowing`` maps parameter keys to (C, source, where); parameters without a bowing
-    entry are interpolated linearly (Vegard), and only parameters present in both end
-    members are produced. ``overrides`` replaces derived values with measured ones at
-    a given composition when a source provides them.
+    ``bowing`` maps parameter keys to (C, source, where) or to a dict with value, unit, source,
+    where and alternatives; parameters without a bowing entry are interpolated linearly (Vegard),
+    and only parameters present in both end members are produced. Not interpolated linearly:
+    band gaps at T > 0 (the end members' gaps at T are bowed instead, see AlloyMaterial), the
+    electron g-factor (8-band k.p plus an interpolated remote-band correction), d14 (= e14 / c44)
+    and the exciton Rydberg (dropped). ``hole_bowing`` bows m_hh(001), m_lh(001) and
+    gamma3 - gamma2 and recovers the Luttinger parameters (Vurgaftman 2001, Sec. V).
+    ``points`` holds measured values ("values", which replace the model) and cross-checks
+    ("checks", recorded as alternatives) at given compositions.
     """
 
     id: str
@@ -245,44 +296,151 @@ class Alloy:
     b: Material
     bowing: dict = field(default_factory=dict)
     name: str = ""
+    hole_bowing: dict = field(default_factory=dict)
+    points: dict = field(default_factory=dict)
+    default_x: float | None = None
+    default_name: str = ""
+    notes: list = field(default_factory=list)
+
+    @classmethod
+    def from_spec(cls, spec: dict) -> "Alloy":
+        ends = spec["end_members"]
+        return cls(spec["id"], get(ends["x"]), get(ends["1-x"]), spec.get("bowing", {}), spec.get("name", ""),
+                   spec.get("hole_bowing", {}), spec.get("points", {}), spec.get("default_x"),
+                   spec.get("default_name", ""), list(spec.get("notes", [])))
+
+    def bowing_value(self, key: str) -> float:
+        return float(_bowing(self.bowing[key])["value"]) if key in self.bowing else 0.0
+
+    def _mix(self, x: float, qa: float, qb: float, c: float = 0.0) -> float:
+        return x * qa + (1 - x) * qb - x * (1 - x) * c
 
     def at(self, x: float, overrides: dict | None = None) -> Material:
         if not 0.0 <= x <= 1.0:
             raise ValueError("alloy composition must be in [0, 1]")
+        a, b = self.a, self.b
         params = {}
-        for key in sorted(set(self.a.parameters) & set(self.b.parameters)):
-            pa, pb = self.a[key], self.b[key]
+        special = {"electron_g_factor", "exciton_rydberg", "piezoelectric_d14"}
+        if self.hole_bowing:
+            special |= {"luttinger_gamma1", "luttinger_gamma2", "luttinger_gamma3"}
+        for key in sorted(set(a.parameters) & set(b.parameters)):
+            if key in special or key.startswith("varshni_"):
+                continue
+            pa, pb = a[key], b[key]
             if pa.unit != pb.unit:
                 raise ValueError(f"{key}: units differ between end members ({pa.unit} vs {pb.unit})")
-            value = x * pa.value + (1 - x) * pb.value
-            where = f"interpolated: {self.a.id} {pa.where}; {self.b.id} {pb.where}"
-            source = pa.source
+            where = f"interpolated: {a.id} {pa.where}; {b.id} {pb.where}"
+            source, c = pa.source, 0.0
             if key in self.bowing:
-                c, source, bow_where = self.bowing[key]
-                value -= x * (1 - x) * c
-                where = f"bowing {c:g} {pa.unit} ({bow_where}); end members: {self.a.id} {pa.where}, {self.b.id} {pb.where}"
-            params[key] = {"value": value, "unit": pa.unit, "source": source, "where": where}
+                e = _bowing(self.bowing[key])
+                c, source = float(e["value"]), e["source"]
+                where = f"bowing {c:g} {pa.unit} ({e['where']}); end members: {a.id} {pa.where}, {b.id} {pb.where}"
+            params[key] = {"value": self._mix(x, pa.value, pb.value, c), "unit": pa.unit, "source": source, "where": where}
+            if key == "band_gap_gamma" or key.startswith("band_gap_"):
+                params[key]["temperature"] = 0
+        if self.hole_bowing and all(f"luttinger_gamma{i}" in p for p in (a, b) for i in (1, 2, 3)):
+            params.update(self._luttinger(x))
+        if all(k in p for p in (a, b) for k in ("piezoelectric_e14", "elastic_c44")):
+            e14 = params["piezoelectric_e14"]["value"]
+            params["piezoelectric_d14"] = {"value": e14 / (params["elastic_c44"]["value"] * 1e9), "unit": "m/V",
+                                           "source": a["piezoelectric_e14"].source,
+                                           "where": "derived: d14 = e14 / c44 from the interpolated e14 and c44"}
+        if all(k in p for p in (a, b) for k in ("electron_g_factor", "kane_energy", "spin_orbit_splitting", "band_gap_gamma")):
+            params["electron_g_factor"] = self._g_factor(x, params)
+        for px, point in self.points.items():
+            if abs(float(px) - x) < 1e-9:
+                for key, alts in point.get("checks", {}).items():
+                    if key in params:
+                        params[key]["alternatives"] = list(alts)
+                for key, value in point.get("values", {}).items():
+                    params[key] = dict(value)
         params.update(overrides or {})
-        return Material({"id": f"{self.id}(x={x:g})", "name": self.name or self.id, "kind": "alloy",
-                         "structure": self.a.structure, "parameters": params,
-                         "notes": [f"{self.a.id} fraction x = {x:g}."]})
+        default = self.default_x is not None and abs(x - self.default_x) < 1e-9
+        name = self.default_name if default and self.default_name else f"{self.name or self.id} (x = {x:g})"
+        return AlloyMaterial({"id": f"{self.id}(x={x:g})", "name": name, "kind": "alloy",
+                              "structure": a.structure, "parameters": params,
+                              "notes": [f"{a.id} fraction x = {x:g}.", *self.notes]}, self, x)
+
+    def _luttinger(self, x: float) -> dict:
+        """Bow m_hh(001), m_lh(001) and gamma3 - gamma2, then gamma1 = (1/m_hh + 1/m_lh)/2,
+        gamma2 = (1/m_lh - 1/m_hh)/4 and gamma3 = gamma2 + (gamma3 - gamma2)."""
+        def parts(m):
+            g1, g2, g3 = (m.value(f"luttinger_gamma{i}") for i in (1, 2, 3))
+            return {"heavy_hole_mass_001": 1 / (g1 - 2 * g2), "light_hole_mass_001": 1 / (g1 + 2 * g2),
+                    "gamma3_minus_gamma2": g3 - g2}
+        pa, pb = parts(self.a), parts(self.b)
+        q = {k: self._mix(x, pa[k], pb[k], float(_bowing(self.hole_bowing[k])["value"]) if k in self.hole_bowing else 0.0)
+             for k in pa}
+        g1 = (1 / q["heavy_hole_mass_001"] + 1 / q["light_hole_mass_001"]) / 2
+        g2 = (1 / q["light_hole_mass_001"] - 1 / q["heavy_hole_mass_001"]) / 4
+        src = _bowing(next(iter(self.hole_bowing.values())))["source"]
+        where = "derived from bowed m_hh(001), m_lh(001) and gamma3 - gamma2 (hole_bowing)"
+        return {f"luttinger_gamma{i}": {"value": v, "unit": "1", "source": src, "where": where}
+                for i, v in ((1, g1), (2, g2), (3, g2 + q["gamma3_minus_gamma2"]))}
+
+    def _g_factor(self, x: float, params: dict) -> dict:
+        """8-band k.p g from the bowed gap (0 K), Delta_so and E_P, plus the end members'
+        measured-minus-k.p remote-band corrections interpolated linearly."""
+        a, b = self.a, self.b
+        eg0 = self._mix(x, a.band_gap(0), b.band_gap(0), self.bowing_value("band_gap_gamma"))
+        g = _g_kp(eg0, params["spin_orbit_splitting"]["value"], params["kane_energy"]["value"])
+        g += x * (a.g_factor - a.g_factor_kp(0)) + (1 - x) * (b.g_factor - b.g_factor_kp(0))
+        return {"value": g, "unit": "1", "source": params["kane_energy"]["source"],
+                "where": "derived: 8-band k.p (Roth) with the bowed E_g(0 K), Delta_so and E_P, plus the remote-band "
+                         f"correction g - g_k.p interpolated between {a.id} ({a['electron_g_factor'].source}) "
+                         f"and {b.id} ({b['electron_g_factor'].source})"}
 
 
 def data_dir() -> Path:
     return Path(str(resources.files("qdraw.materials").joinpath("data")))
 
 
+_COMPOSITION = re.compile(r"\s*([A-Za-z][A-Za-z0-9_]*)\s*\(\s*x\s*=\s*([0-9.eE+-]+)\s*\)\s*")
+
+
 def get(material_id: str) -> Material:
-    """Load a material by id (file name without .json), case-insensitively; loaded once."""
+    """Load a material by id (file name without .json), case-insensitively; loaded once.
+
+    An alloy id alone gives its default composition (InGaAs: x = 0.53, lattice-matched to InP);
+    ``"InGaAs(x=0.3)"`` gives any other.
+    """
+    m = _COMPOSITION.fullmatch(str(material_id))
+    if m:
+        return _alloy_at(m.group(1).lower(), round(float(m.group(2)), 12))
     return _load(str(material_id).lower())
+
+
+def alloy(alloy_id: str) -> Alloy:
+    """The :class:`Alloy` defined by an alloy JSON file."""
+    return _alloy(str(alloy_id).lower())
+
+
+def _spec(key: str) -> dict:
+    for path in data_dir().glob("*.json"):
+        if path.stem.lower() == key and path.stem != "sources":
+            return json.loads(path.read_text("utf-8"))
+    raise KeyError(f"unknown material {key!r}; available: {', '.join(available())}")
+
+
+@lru_cache(maxsize=None)
+def _alloy(key: str) -> Alloy:
+    spec = _spec(key)
+    if spec.get("kind") != "alloy":
+        raise KeyError(f"{spec['id']} is not an alloy")
+    return Alloy.from_spec(spec)
+
+
+@lru_cache(maxsize=64)
+def _alloy_at(key: str, x: float) -> Material:
+    return _alloy(key).at(x)
 
 
 @lru_cache(maxsize=None)
 def _load(key: str) -> Material:
-    for path in data_dir().glob("*.json"):
-        if path.stem.lower() == key and path.stem != "sources":
-            return Material(json.loads(path.read_text("utf-8")))
-    raise KeyError(f"unknown material {key!r}; available: {', '.join(available())}")
+    spec = _spec(key)
+    if spec.get("kind") == "alloy":
+        return _alloy_at(key, spec["default_x"])
+    return Material(spec)
 
 
 def available() -> list[str]:
@@ -301,4 +459,5 @@ def apply(device, material_id: str | None):
     return device
 
 
-__all__ = ["Alloy", "GENERIC_G", "Material", "Parameter", "Value", "apply", "available", "bibliography", "get"]
+__all__ = ["Alloy", "AlloyMaterial", "GENERIC_G", "Material", "Parameter", "Value", "alloy", "apply", "available",
+           "bibliography", "get"]

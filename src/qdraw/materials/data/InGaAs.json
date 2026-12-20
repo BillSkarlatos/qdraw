@@ -1,0 +1,306 @@
+{
+ "id": "InGaAs",
+ "name": "Indium gallium arsenide",
+ "kind": "alloy",
+ "structure": "zinc blende",
+ "formula": "In_x Ga_(1-x) As",
+ "end_members": {
+  "x": "InAs",
+  "1-x": "GaAs"
+ },
+ "default_x": 0.53,
+ "default_name": "In0.53Ga0.47As (lattice-matched to InP)",
+ "notes": [
+  "Q(x) = x Q(InAs) + (1 - x) Q(GaAs) - x (1 - x) C with the bowing parameters C of Vurgaftman 2001, Table XIII; parameters without one are interpolated linearly (Sec. IV A 2).",
+  "Band gaps at temperature T bow the end-member gaps at that T (the bowing is taken to be temperature independent, Sec. IV A 2), so no alloy Varshni parameters are listed.",
+  "Hole masses: m_hh(001), m_lh(001) and gamma3 - gamma2 are interpolated with their bowing parameters and the Luttinger parameters are recovered from them; at x = 0.53 this reproduces the set of Alavi et al. quoted by Vurgaftman 2001.",
+  "Electron g-factor: the 8-band k.p (Roth) value from the interpolated E_g, Delta_so and E_P, plus the measured-minus-k.p remote-band correction interpolated linearly between GaAs and InAs; at x = 0.53 the measured value (Kowalski et al. 1996) is used.",
+  "piezoelectric_d14 is derived as e14 / c44 (Adachi 1992 tabulates d14 that way, Table 5.3); the exciton Rydberg is not interpolated.",
+  "Composition x is the In fraction: InGaAs(x=0.3) is In0.3Ga0.7As. The default, x = 0.53, is lattice-matched to InP."
+ ],
+ "bowing": {
+  "band_gap_gamma": {
+   "value": 0.477,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII; Sec. IV A 2 (fit to E_g(0) = 816 meV at x = 0.53)",
+   "alternatives": [
+    {
+     "value": 0.6,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table II (C0)",
+     "temperature": 300
+    }
+   ]
+  },
+  "band_gap_x": {
+   "value": 1.4,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII",
+   "alternatives": [
+    {
+     "value": 1.4,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table II (CX)",
+     "temperature": 300
+    }
+   ]
+  },
+  "band_gap_l": {
+   "value": 0.33,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII",
+   "alternatives": [
+    {
+     "value": 0.72,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table II (CL)",
+     "temperature": 300
+    }
+   ]
+  },
+  "spin_orbit_splitting": {
+   "value": 0.15,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII",
+   "alternatives": [
+    {
+     "value": 0.2,
+     "unit": "eV",
+     "source": "adachi1987",
+     "where": "Table II (C Delta0)",
+     "temperature": 300
+    }
+   ]
+  },
+  "electron_mass": {
+   "value": 0.0091,
+   "unit": "m0",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  },
+  "kane_energy": {
+   "value": -1.48,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  },
+  "remote_band_f": {
+   "value": 1.77,
+   "unit": "1",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  },
+  "valence_band_offset": {
+   "value": -0.38,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  },
+  "deformation_potential_ac": {
+   "value": 2.61,
+   "unit": "eV",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  }
+ },
+ "hole_bowing": {
+  "heavy_hole_mass_001": {
+   "value": -0.145,
+   "unit": "m0",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  },
+  "light_hole_mass_001": {
+   "value": 0.0202,
+   "unit": "m0",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  },
+  "gamma3_minus_gamma2": {
+   "value": 0.481,
+   "unit": "1",
+   "source": "vurgaftman2001",
+   "where": "Table XIII"
+  }
+ },
+ "points": {
+  "0.53": {
+   "values": {
+    "electron_g_factor": {
+     "value": -4.07,
+     "unit": "1",
+     "source": "kowalski1996",
+     "where": "abstract (EPR and optically detected spin resonance, bulk)",
+     "note": "+-0.005. Beerens et al. 1995 find -4.04 +- 0.02 from far-infrared spin-flip transitions. The alloy k.p model gives -4.05 (see notes).",
+     "alternatives": [
+      {
+       "value": -4.04,
+       "unit": "1",
+       "source": "beerens1995",
+       "where": "abstract (far-infrared spin-flip)"
+      }
+     ]
+    }
+   },
+   "checks": {
+    "lattice_constant": [
+     {
+      "value": 5.8688,
+      "unit": "angstrom",
+      "source": "adachi1992",
+      "where": "Table 2.1, p. 11 (lattice-matched to InP)",
+      "temperature": 300
+     }
+    ],
+    "density": [
+     {
+      "value": 5.504,
+      "unit": "g/cm3",
+      "source": "adachi1992",
+      "where": "Table 2.1, p. 11",
+      "temperature": 300
+     }
+    ],
+    "band_gap_gamma": [
+     {
+      "value": 0.816,
+      "unit": "eV",
+      "source": "vurgaftman2001",
+      "where": "Sec. IV A 2 (composite average of 810-821 meV)",
+      "temperature": 0
+     }
+    ],
+    "electron_mass": [
+     {
+      "value": 0.043,
+      "unit": "m0",
+      "source": "vurgaftman2001",
+      "where": "Sec. IV A 2 (low temperature)"
+     },
+     {
+      "value": 0.041,
+      "unit": "m0",
+      "source": "adachi1992",
+      "where": "Sec. 6.2, p. 90 (Pearsall et al.)"
+     }
+    ],
+    "kane_energy": [
+     {
+      "value": 25.3,
+      "unit": "eV",
+      "source": "vurgaftman2001",
+      "where": "Sec. IV A 2 (most studies)"
+     },
+     {
+      "value": 24.0,
+      "unit": "eV",
+      "source": "beerens1995",
+      "where": "abstract (+-0.3)"
+     }
+    ],
+    "luttinger_gamma1": [
+     {
+      "value": 11.01,
+      "unit": "1",
+      "source": "vurgaftman2001",
+      "where": "Sec. IV A 2 (Alavi et al.)"
+     }
+    ],
+    "luttinger_gamma2": [
+     {
+      "value": 4.18,
+      "unit": "1",
+      "source": "vurgaftman2001",
+      "where": "Sec. IV A 2 (Alavi et al.)"
+     }
+    ],
+    "luttinger_gamma3": [
+     {
+      "value": 4.84,
+      "unit": "1",
+      "source": "vurgaftman2001",
+      "where": "Sec. IV A 2 (Alavi et al.)"
+     }
+    ],
+    "elastic_c11": [
+     {
+      "value": 99.9,
+      "unit": "GPa",
+      "source": "adachi1992",
+      "where": "Table 3.1, p. 23 (9.99e11 dyn/cm2)",
+      "temperature": 300
+     }
+    ],
+    "elastic_c12": [
+     {
+      "value": 49.3,
+      "unit": "GPa",
+      "source": "adachi1992",
+      "where": "Table 3.1, p. 23",
+      "temperature": 300
+     }
+    ],
+    "elastic_c44": [
+     {
+      "value": 48.9,
+      "unit": "GPa",
+      "source": "adachi1992",
+      "where": "Table 3.1, p. 23",
+      "temperature": 300
+     }
+    ],
+    "dielectric_static": [
+     {
+      "value": 13.94,
+      "unit": "1",
+      "source": "adachi1992",
+      "where": "Table 5.1, p. 66",
+      "temperature": 300
+     }
+    ],
+    "dielectric_high_frequency": [
+     {
+      "value": 11.61,
+      "unit": "1",
+      "source": "adachi1992",
+      "where": "Table 5.1, p. 66",
+      "temperature": 300
+     }
+    ],
+    "frohlich_coupling": [
+     {
+      "value": 0.059,
+      "unit": "1",
+      "source": "adachi1992",
+      "where": "Table 5.4, p. 72"
+     }
+    ],
+    "piezoelectric_e14": [
+     {
+      "value": 0.099,
+      "unit": "C/m2",
+      "source": "adachi1992",
+      "where": "Table 5.3, p. 70",
+      "note": "Magnitude only."
+     }
+    ],
+    "piezoelectric_d14": [
+     {
+      "value": 2.03e-12,
+      "unit": "m/V",
+      "source": "adachi1992",
+      "where": "Table 5.3, p. 70",
+      "note": "Magnitude only."
+     }
+    ]
+   }
+  }
+ }
+}

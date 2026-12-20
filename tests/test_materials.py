@@ -17,16 +17,20 @@ N_A = 6.02214076e23
 
 # -- provenance ----------------------------------------------------------------------------
 
+ALL = [materials.get(m) for m in materials.available()]
+
+
 def test_catalog_and_lookup():
-    assert materials.available() == ["GaAs"]
+    assert materials.available() == ["GaAs", "InAs", "InGaAs"]
     assert materials.get("gaas") is GAAS
     with pytest.raises(KeyError, match="unknown material"):
         materials.get("unobtainium")
 
 
-def test_every_value_has_a_unit_a_known_source_and_a_location():
+@pytest.mark.parametrize("mat", ALL, ids=lambda m: m.id)
+def test_every_value_has_a_unit_a_known_source_and_a_location(mat):
     bib = bibliography()
-    for key, p in GAAS.parameters.items():
+    for key, p in mat.parameters.items():
         for v in (p, *p.alternatives):
             assert v.unit and v.where, key
             assert v.source in bib, key
@@ -35,9 +39,10 @@ def test_every_value_has_a_unit_a_known_source_and_a_location():
         assert src.get("doi") or src.get("isbn")
 
 
-def test_only_the_g_factor_comes_from_outside_the_provided_sources():
+@pytest.mark.parametrize("mat", ALL, ids=lambda m: m.id)
+def test_only_the_g_factor_comes_from_outside_the_provided_sources(mat):
     bib = bibliography()
-    external = {k for k, p in GAAS.parameters.items() if not bib[p.source]["provided"]}
+    external = {k for k, p in mat.parameters.items() if not bib[p.source]["provided"]}
     assert external == {"electron_g_factor"}
 
 
@@ -191,8 +196,10 @@ def test_summary_for_the_editor():
     assert all(r["source"] in s["sources"] for r in s["rows"])
 
 
-def test_provenance_document_is_up_to_date():
-    """docs/materials-GaAs.md is generated from the data file; regenerate it after editing GaAs.json."""
+@pytest.mark.parametrize("material_id", ["GaAs", "InAs", "InGaAs"])
+def test_provenance_document_is_up_to_date(material_id):
+    """docs/materials-<id>.md is generated from the data file; regenerate it after editing the JSON:
+    python -c "from qdraw import materials; print(materials.get('InAs').to_markdown(), end='')" > docs/materials-InAs.md"""
     from pathlib import Path
-    doc = Path(__file__).resolve().parents[1] / "docs" / "materials-GaAs.md"
-    assert doc.read_text() == GAAS.to_markdown()
+    doc = Path(__file__).resolve().parents[1] / "docs" / f"materials-{material_id}.md"
+    assert doc.read_text(encoding="utf-8") == materials.get(material_id).to_markdown()

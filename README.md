@@ -8,7 +8,7 @@
 
 ![The QDraw editor: a 4 × 4 Néel quench with LaTeX notes and spin traces](docs/img/editor.png)
 
-- **Devices:** dots with g-factors or g-tensors, local fields and charge sensitivities, coupled by exchange on any graph. There are generators for chains, rings, ladders, square and triangular lattices, plus a sourced material database (GaAs).
+- **Devices:** dots with g-factors or g-tensors, local fields and charge sensitivities, coupled by exchange on any graph. There are generators for chains, rings, ladders, square and triangular lattices, plus a sourced material database (GaAs, InAs, and InGaAs at any composition).
 - **Control:** exchange, drive and detuning pulses, or OpenQASM 2/3 circuits compiled to native pulses for single-spin (LD), singlet–triplet (ST) and exchange-only (EO) qubits.
 - **Noise:** 1/f charge noise, hyperfine T2\*, quasi-static and 1/f frequency and exchange noise, T1 and Tφ, all with spatial correlations.
 - **Solvers:** an exact state-vector and master-equation solver, QuTiP as a reference, and matrix product states for chains of 100 dots.
@@ -36,7 +36,7 @@ QDraw needs Python 3.10 or newer. From the project folder:
 python -m venv .venv
 .venv/bin/pip install -e .                 # Windows: .venv\Scripts\pip install -e .
 .venv/bin/pip install -e ".[test,plot]"    # optional: pytest, qutip, matplotlib
-.venv/bin/python -m pytest                 # 351 tests, about three and a half minutes
+.venv/bin/python -m pytest                 # 376 tests, about three and a half minutes
 ```
 
 The core needs only numpy, scipy and jsonschema. The editor uses the Python standard library and bundled files (KaTeX for LaTeX), so it works offline.

@@ -28,5 +28,20 @@
   "citation": "M. Oestreich, S. Hallstein, A. P. Heberle, K. Eberl, E. Bauser, and W. W. Ruhle, \"Temperature and density dependence of the electron Lande g factor in semiconductors\", Phys. Rev. B 53, 7911 (1996)",
   "doi": "10.1103/PhysRevB.53.7911",
   "provided": false
+ },
+ "gawarecki2020": {
+  "citation": "K. Gawarecki and M. Zielinski, \"Electron g-factor in nanostructures: continuum media and atomistic approach\", Sci. Rep. 10 (2020); the bulk InAs value is quoted from J. Konopka, \"Conduction electron spin resonance in InAs\", Phys. Lett. A 26, 29 (1967)",
+  "doi": "10.1038/s41598-020-79133-0",
+  "provided": false
+ },
+ "kowalski1996": {
+  "citation": "B. Kowalski, H. Linke, and P. Omling, \"Spin-resonance determination of the electron effective g value of In0.53Ga0.47As\", Phys. Rev. B 54, 8551 (1996)",
+  "doi": "10.1103/PhysRevB.54.8551",
+  "provided": false
+ },
+ "beerens1995": {
+  "citation": "J. Beerens, C. J. Miner, and N. Puetz, \"Electron spin resonance in In0.53Ga0.47As\", Semicond. Sci. Technol. 10, 1233 (1995)",
+  "doi": "10.1088/0268-1242/10/9/005",
+  "provided": false
  }
 }

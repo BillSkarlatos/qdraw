@@ -128,6 +128,10 @@ click([...document.querySelectorAll("#setup .segmented button")].find((b) => b.t
 document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 check(window.QDrawApp.materials.some((m) => m.id === "GaAs"), "material catalog loaded from the server");
 const matSelect = document.querySelector("#f-material");
+matSelect.value = "InGaAs(x=0.53)";
+matSelect.dispatchEvent(new window.Event("change"));
+check(app().material === "InGaAs(x=0.53)" && app().dots.every((d) => d.g === -4.07),
+      "choosing In0.53Ga0.47As sets g = -4.07 on every dot");
 matSelect.value = "GaAs";
 matSelect.dispatchEvent(new window.Event("change"));
 check(app().material === "GaAs" && app().dots.every((d) => d.g === -0.44), "choosing GaAs sets g = -0.44 on every dot");
