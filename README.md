@@ -1,5 +1,9 @@
 # QDraw
 
+**[Tutorials](docs/tutorials.md)** · **[Editor](docs/editor.md)** · **[Noise](docs/noise.md)** · **[Physics](docs/physics.md)** · **[Examples](docs/examples.md)** · **[Performance](docs/performance.md)** · **[Materials](docs/materials.md)** · **[Development](docs/development.md)** · **[Changelog](CHANGELOG.md)**
+
+---
+
 **Draw a quantum-dot device, press Run, and watch the spins.** QDraw is an open-source simulator for spin qubits in quantum-dot arrays. You can draw Heisenberg chains and any lattice in a SPICE-like editor, drive them with pulses or OpenQASM circuits, and add realistic noise. All runs, ideal or noisy, go through one pipeline that you can also call from Python.
 
 ![The QDraw editor: a 4 × 4 Néel quench with LaTeX notes and spin traces](docs/img/editor.png)
