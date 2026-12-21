@@ -1,5 +1,10 @@
 # Changelog
 
+- **0.12.1.**
+  - 131 mathematical tests check the formulas themselves (algebra, frames and Lindblad dynamics, noise, materials, waveforms) against independent constructions. A [formula index](docs/development.md#formula-index) maps every documented equation to its tests.
+  - Fixed: two compiler quadratures (the adiabatic-CPHASE phase corrections and the singlet–triplet shift) and the chirped-carrier phase integral sampled the pulse at its end point, where a waveform is zero (pulses are half-open). This lost half a sample: about 1 part in 8000 of a flat pulse's phase correction. `Waveform.evaluate_closed` now samples [0, T]. Default Hann pulses were unaffected.
+  - The `PauliSum.ladder_components` docstring had the sign of the frame unitary reversed; the code and physics.md were right.
+  - ħ²/m₀, the Rydberg energy and the Bohr radius updated to CODATA 2022, matching μ_B/h (changes of at most 1.2 × 10⁻⁹).
 - **0.12.0.**
   - New materials: InAs (Vurgaftman 2001 Table III, Adachi 1987 and 1992; measured g = −14.7) and the alloy In_x Ga₁₋ₓ As at any composition (`InGaAs` is In0.53Ga0.47As, lattice-matched to InP, g = −4.070 measured; `InGaAs(x=0.2)` and so on for others). The alloy model uses Vurgaftman's Table XIII bowing parameters, hole-mass bowing for the Luttinger parameters, temperature-independent gap bowing, d14 = e14 / c44, and a k·p g-factor with an interpolated remote-band correction. All three materials appear in the editor's material menu.
   - GaAs values re-checked against the source tables; none changed.

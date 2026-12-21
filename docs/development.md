@@ -29,8 +29,13 @@ How QDraw is built, how it is tested, and what comes next.
 
 ## Validation
 
-`tests/` holds 376 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 45 checks (needs `npm install jsdom`).
+`tests/` holds 507 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 45 checks (needs `npm install jsdom`). The [formula index](#formula-index) below lists, for every equation in the physics, noise and materials pages, the tests that check it.
 
+- **Mathematics (131 tests).** The three `test_math_*.py` files test the formulas themselves: no expected value is computed by qdraw.
+  - *Algebra* (`test_math_algebra.py`). Pauli sums form a matrix algebra (sums, products, adjoints, site order) and satisfy su(2). Ladder components rotate at their charge frequency. Exchange is (SWAP − 1)/2, and DM is antisymmetric with the two-spin spectrum {0, 0, −J/2 ± √(J² + D²)/2}. LD, ST and EO states have their defining spin quantum numbers, and the EO axes are 120° apart. Gates follow the OpenQASM definitions, and lowered two-qubit gates multiply back out. ZYZ and EO decompositions reconstruct random unitaries. The stored EO CZ has the Makhlin invariants of CZ. Fidelity and leakage follow their definitions, and lattice generators have the right graphs.
+  - *Dynamics* (`test_math_dynamics.py`). The rotating frame is H_rot = U H U† − F with U = exp(2πi t F), including pulses and both signs of g. The RWA keeps exactly the co-rotating drive, and the secular frame drops exactly the components above half the smallest frame frequency. The master equation equals exp(𝓛t) of a Liouvillian built from the documented Lindblad form, and the noisy map is completely positive and trace preserving. Relaxation approaches the thermal population. The adiabatic-CPHASE energies match exact diagonalization. The ST shift constant 9/32 equals the Van Vleck second-order term of the code's own Hamiltonian.
+  - *Formulas* (`test_math_formulas.py`). Band-power integrals match quadrature for any exponent, and the spectral grid partitions the band exactly. Synthesized traces equal their defining sum of sinusoids. The charge-noise Hz → GHz conversion, the σ–T2\* and T2–Tφ relations, the Gaussian characteristic function and correlated draws are all checked, and the reported means and standard errors match the realizations. Physical constants match CODATA. The k·p mass and Roth g reduce correctly, the hydrogenic scales and dot length agree with SI constants, sound velocities solve the Christoffel equation, hole masses come from the Luttinger Hamiltonian, densities follow from the lattice constant, and alloy interpolation is symmetric. Waveform shapes and areas match quadrature.
+  - *Sensitivity.* Twenty deliberate errors, one at a time, each fail between 1 and 18 of these tests. Among them: a Pauli phase, an exchange coefficient, a DM sign, the EO state sign, swapped u3 angles, a ZYZ angle, the frame and RWA signs, the secular cutoff, the dephasing and thermal rates, the band-power exponent, the synthesis phase, σ(T2\*), the k·p mass, a sound velocity, the hole masses, the Gaussian area, the CPHASE split and the standard-error denominator.
 - **InAs and InGaAs (25 tests).** `test_materials_inas_ingaas.py` compares computed values with numbers printed in sources they were not computed from.
   - *InAs.* Lattice constants agree across three sources. The density follows from the lattice constant. Room-temperature Γ, L and X gaps match Adachi 1987. k·p reproduces m* and comes within 0.1 of the measured g, and d14 = e14 / c44.
   - *Alloy end points and bowing.* The end points are the binaries at every temperature, and bowing follows Vurgaftman's Table XIII.
@@ -78,6 +83,45 @@ How QDraw is built, how it is tested, and what comes next.
   - The ring magnon matches J_n(2πJt)² to 10⁻³ before the fronts meet, and rung singlets average 1 − n(3/8)(J_l/J_r)² to 0.02.
   - The peptide model reaches P_S(N–C) > 0.999, its ground energy matches −J_b[1 + √(1 − 3s(1 − s))] to 10⁻¹⁵, and a sudden ramp leaves P_S(N–C) at 1/4.
   - The folding file's exchange values reproduce the HP energy of all 16 self-avoiding folds up to one constant, and the anneal ends in LLRLL.
+
+### Formula index
+
+| Formula | Documented in | Tests |
+|---|---|---|
+| $d\psi/dt = -2\pi i H\psi$; units GHz, ns | [physics](physics.md#units-and-equations-of-motion) | `physics_single_spin`: evolution matches the matrix exponential, Larmor precession |
+| Lindblad equation, rates in 1/ns | [physics](physics.md#units-and-equations-of-motion), [noise](noise.md) | `math_dynamics`: documented Lindblad form, complete positivity |
+| $\mathbf S = \boldsymbol\sigma/2$, $\lvert0\rangle = \lvert\downarrow\rangle$, site 0 leftmost | [physics](physics.md#units-and-equations-of-motion) | `math_algebra`: sigma products, matrix algebra, su(2) |
+| Zeeman $\mu_B/h\,\mathbf B^{\mathsf T} g\,\mathbf S + \delta f S^z$ | [physics](physics.md#hamiltonian) | `physics_single_spin`: independent Hamiltonian, Larmor about $g^{\mathsf T}\mathbf B$; `math_formulas`: CODATA |
+| Exchange $J(\mathbf S_i\cdot\mathbf S_j - \tfrac14)$, SWAP at $1/(2J)$ | [physics](physics.md#hamiltonian) | `math_algebra`: (SWAP − 1)/2; `physics_exchange`: SWAP oscillation, cluster spectra |
+| DM $\mathbf D\cdot(\mathbf S_i\times\mathbf S_j)$ | [physics](physics.md#hamiltonian) | `math_algebra`: DM operator and spectrum; `physics_exchange`: DM rotation |
+| $\Delta J(t) = w(t)[1 + \cos(2\pi f t + \phi(t))]$, chirp | [physics](physics.md#hamiltonian) | `math_dynamics`: exchange modulation and chirp; `math_formulas`: chirped carrier |
+| Lab drive $2\lvert w\rvert\Omega\cos(2\pi f t + \phi + \arg w) S^x$ | [physics](physics.md#hamiltonian) | `physics_single_spin`: lab drive against `solve_ivp` |
+| RWA drive with $\operatorname{sgn}(f_k)$ | [physics](physics.md#hamiltonian) | `math_dynamics`: co-rotating drive; `physics_single_spin`: drive phase sets the axis |
+| $\theta = 2\pi\int\Omega\,dt$ | [physics](physics.md#hamiltonian) | `physics_single_spin`: rotation angle; `math_formulas`: segment areas |
+| $U = \exp(2\pi i t\sum f_k S^z_k)$, components at $\nu = \sum s_k f_k$ | [physics](physics.md#frames) | `math_dynamics`: unitary transformation, frame states; `math_algebra`: ladder components |
+| Secular cutoff at half the smallest frame frequency | [physics](physics.md#frames) | `math_dynamics`: secular frame |
+| Ising limit $J(S^zS^z - \tfrac14)$ | [physics](physics.md#frames) | `physics_exchange`: Ising-limit phases |
+| $P_S = \tfrac14 - \langle\mathbf S_i\cdot\mathbf S_j\rangle$ | [physics](physics.md#states-and-observables) | `math_dynamics`: documented values; `physics_exchange`: observables match definitions |
+| LD, ST, EO logical states | [physics](physics.md#qubits-and-gates) | `math_algebra`: quantum numbers, EO axes at 120° |
+| $R_Z R_Y R_Z$, virtual Z | [physics](physics.md#qubits-and-gates) | `math_algebra`: ZYZ, virtual Z, gate definitions, lowering |
+| CPHASE phase $-2\pi A$, adiabatic energies | [physics](physics.md#qubits-and-gates) | `math_dynamics`: exact diagonalization; `physics_exchange`: Ising phases |
+| ST resonant exchange, shift $\tfrac{9}{32} w^2/\Delta$ | [physics](physics.md#qubits-and-gates) | `math_dynamics`: Van Vleck second order |
+| EO single-qubit pulses, stored CZ | [physics](physics.md#qubits-and-gates) | `math_algebra`: EO sequences, exchange closed form, Makhlin invariants |
+| $F$ and leakage | [physics](physics.md#qubits-and-gates) | `math_algebra`: fidelity and leakage definitions |
+| Strang splitting $O(dt^2)$, $H_{\rm eff}$ trajectories | [physics](physics.md#numerical-methods) | `mps`: second-order convergence, trajectories average to the master equation |
+| $S^z$ sectors | [physics](physics.md#numerical-methods) | `math_dynamics`: conservation check; `speedups`: sectors reproduce full evolution |
+| $\sigma = \sqrt2/(2\pi T_2^\ast)$, Gaussian decay | [noise](noise.md#quasi-static-frequency-noise-hyperfine-t2) | `math_formulas`: conversions, characteristic function |
+| $S(f) = A/f^\alpha$, band power, synthesis grid | [noise](noise.md#1f-frequency-noise) | `math_formulas`: band power, grid, sum of sinusoids; `physics_noise`: filter function |
+| Charge noise $S_\varepsilon$, $\delta f$ and $J$ through sensitivities | [noise](noise.md#charge-noise) | `math_formulas`: Hz → GHz; `physics_noise`: sensitivities |
+| $1/T_2 = 1/(2T_1) + 1/T_\varphi$ | [noise](noise.md#dephasing-tφ) | `math_formulas`: conversions; `physics_noise`: Bloch steady state |
+| Relaxation to the thermal population $p$ | [noise](noise.md#relaxation-t1) | `math_dynamics`: thermal population, Lindblad form |
+| Correlations $e^{-d/\xi}$, protected singlet | [noise](noise.md#correlations) | `math_formulas`: correlated draws, singlet formula |
+| Mean and standard error | [noise](noise.md#how-a-noisy-run-works) | `math_formulas`: mean and standard error |
+| Varshni, k·p mass (Eq. 2.15), Roth $g$ | [materials](materials.md#sources) | `math_formulas`: Varshni, k·p formulas; `materials_inas_ingaas`: InAs k·p |
+| $Ry^\ast$, $a^\ast$, dot length, sound velocities, hole masses, densities | [materials](materials.md#sources) | `math_formulas`: SI constants, Christoffel, Luttinger, densities |
+| Alloy bowing, hole-mass bowing, alloy $g$ | [materials](materials.md#sources) | `materials_inas_ingaas`; `math_formulas`: symmetry |
+
+Test files are named without the `test_` prefix.
 
 ## Roadmap
 

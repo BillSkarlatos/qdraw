@@ -30,9 +30,9 @@ from pathlib import Path
 
 from ..units import MU_B_OVER_H
 
-HBAR2_OVER_M0 = 7.619964231      # hbar^2 / m0 in eV angstrom^2
-RYDBERG_MEV = 13605.693122994    # meV
-BOHR_RADIUS_NM = 0.0529177210903  # nm
+HBAR2_OVER_M0 = 7.619964221937  # hbar^2 / m0 in eV angstrom^2 (CODATA 2022, as units.MU_B_OVER_H)
+RYDBERG_MEV = 13605.69312299     # meV (CODATA 2022)
+BOHR_RADIUS_NM = 0.0529177210544  # nm (CODATA 2022)
 GENERIC_G = 2.0                  # devices without a material
 
 

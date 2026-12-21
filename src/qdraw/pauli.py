@@ -183,8 +183,9 @@ class PauliSum:
 
         Each X or Y factor is expanded into ladder operators,
         X = s+ + s-, Y = -i s+ + i s-, with s(+/-) = (X +/- iY)/2. Under the
-        frame rotation U = exp(-i 2 pi t sum_k f_k S_z,k) a component with
-        charges s_k picks up exp(+i 2 pi t sum_k s_k f_k). The components sum
+        frame change U = exp(+i 2 pi t sum_k f_k S_z,k), H_rot = U H U^dag - F,
+        a component with charges s_k picks up exp(+i 2 pi t sum_k s_k f_k)
+        (tests/test_math_dynamics.py and test_math_algebra.py). The components sum
         back to the original operator, and the component with charges -s is
         the adjoint of the one with charges s.
         """

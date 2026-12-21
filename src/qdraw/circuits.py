@@ -690,7 +690,7 @@ def compile_circuit(circuit: Circuit, device: Device, spec: CompilerSpec | None 
             # the accumulated shift; the total shift is then removed with a virtual Z.
             t = np.linspace(0.0, wf.duration, 2001)
             trap = getattr(np, "trapezoid", None) or np.trapz
-            shift = -(_ST_SHIFT * 4 * math.pi / delta) * trap(wf.evaluate(t) ** 2, t)
+            shift = -(_ST_SHIFT * 4 * math.pi / delta) * trap(wf.evaluate_closed(t) ** 2, t)
             schedule.add(ExchangePulse(g, wf, t0=clock[q], frequency=abs(delta),
                                        phase=-math.copysign(1.0, delta) * axis,
                                        # the transition magnitude grows by the shift for either sign of
@@ -837,7 +837,7 @@ def _native_eo_cz(a, b, groups, device, p2, schedule, clock, pending, flush, cou
 def _adiabatic_phases(wf: Waveform, delta: float, n: int = 4001) -> tuple[float, float]:
     """2 pi * integral of the adiabatic energy shifts of |up,down> and |down,up> (first dot listed first)."""
     t = np.linspace(0.0, wf.duration, n)
-    j = wf.evaluate(t)
+    j = wf.evaluate_closed(t)
     split = 0.5 * np.sign(delta) * (np.sqrt(delta ** 2 + j ** 2) - abs(delta))
     trap = getattr(np, "trapezoid", None) or np.trapz
     a = 2 * math.pi * trap(-0.5 * j + split, t)

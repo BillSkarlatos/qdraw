@@ -237,6 +237,14 @@ class Waveform:
 
     __call__ = evaluate
 
+    def evaluate_closed(self, t):
+        """Values on the closed interval [0, duration], the end point taken as the limit from the left.
+
+        :meth:`evaluate` is zero from ``duration`` on (pulses are half-open), which would drop the last
+        sample of a quadrature over ``np.linspace(0, duration, n)``.
+        """
+        return self.evaluate(np.minimum(np.asarray(t, dtype=float), np.nextafter(self.duration, 0.0)))
+
     def to_list(self) -> list[dict]:
         return [s.to_dict() for s in self.segments]
 
@@ -369,7 +377,7 @@ class ChirpedCarrier(Envelope):
 
     def __post_init__(self):
         grid = np.linspace(0.0, self.waveform.duration, self.samples)
-        w2 = self.waveform.evaluate(grid) ** 2
+        w2 = self.waveform.evaluate_closed(grid) ** 2
         cum = np.concatenate(([0.0], np.cumsum(0.5 * (w2[1:] + w2[:-1]) * np.diff(grid))))
         object.__setattr__(self, "_grid", grid)
         object.__setattr__(self, "_cum", cum)
