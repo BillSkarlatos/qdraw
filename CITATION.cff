@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use QDraw in your research, please cite it as below."
+type: software
+title: "QDraw: an open-source simulator for spin qubits in quantum-dot arrays"
+abstract: >-
+  QDraw simulates spin qubits in quantum-dot arrays: Heisenberg chains and lattices drawn in a
+  SPICE-like editor or built in Python, driven by pulses or OpenQASM circuits compiled for
+  single-spin, singlet-triplet and exchange-only qubits, with realistic charge, hyperfine and
+  Markovian noise, sourced material parameters, and exact, master-equation and MPS solvers.
+authors:
+  - family-names: Skarlatos
+    given-names: Vasilis
+    orcid: "https://orcid.org/0009-0003-0525-5491"
+    affiliation: "Department of Informatics, Aristotle University of Thessaloniki"
+repository-code: "https://github.com/BillSkarlatos/qdraw"
+url: "https://github.com/BillSkarlatos/qdraw"
+license: MIT
+version: 0.13.0
+keywords:
+  - quantum computing
+  - spin qubits
+  - quantum dots
+  - Heisenberg model
+  - open quantum systems
+  - simulation

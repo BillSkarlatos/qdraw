@@ -1,5 +1,7 @@
 # QDraw
 
+[![tests](https://github.com/BillSkarlatos/qdraw/actions/workflows/tests.yml/badge.svg)](https://github.com/BillSkarlatos/qdraw/actions/workflows/tests.yml)
+
 **[Tutorials](docs/tutorials.md)** · **[Editor](docs/editor.md)** · **[Noise](docs/noise.md)** · **[Physics](docs/physics.md)** · **[Examples](docs/examples.md)** · **[Performance](docs/performance.md)** · **[Materials](docs/materials.md)** · **[Development](docs/development.md)** · **[Changelog](CHANGELOG.md)**
 
 ---
@@ -30,13 +32,20 @@
 
 ## Install
 
-QDraw needs Python 3.10 or newer. From the project folder:
+QDraw needs Python 3.10 or newer and runs on Windows, macOS and Linux.
+
+```bash
+pip install qdraw            # from PyPI
+pip install "qdraw[qutip]"   # with the optional QuTiP backend
+```
+
+To work on QDraw itself, install it from the project folder:
 
 ```bash
 python -m venv .venv
 .venv/bin/pip install -e .                 # Windows: .venv\Scripts\pip install -e .
 .venv/bin/pip install -e ".[test,plot]"    # optional: pytest, qutip, matplotlib
-.venv/bin/python -m pytest                 # 507 tests, about three and a half minutes
+.venv/bin/python -m pytest                 # 510 tests, about three and a half minutes
 ```
 
 The core needs only numpy, scipy and jsonschema. The editor uses the Python standard library and bundled files (KaTeX for LaTeX), so it works offline.
@@ -89,6 +98,10 @@ res["sz[d0]"][-1], res.std_errors["sz[d0]"][-1]                 # (0.485, 0.001)
 ```
 
 Charge noise of 1 µeV/√Hz at 1 Hz has an rms of $\sqrt{\ln 10^6} \approx 3.7$ µeV between 1 Hz and 1 MHz. With $\partial\ln J/\partial\varepsilon = 0.02$/µeV, that is a 7 % error in J, so the pulse no longer turns the spins by exactly 180°. In the editor, the same sources are fields in the Noise section of the side panel. [Noise modelling](docs/noise.md) gives the full math, the correlations and worked examples.
+
+## Citing QDraw
+
+If you use QDraw in your research, please cite it. `CITATION.cff` holds the citation; GitHub turns it into the "Cite this repository" button, and each release is archived on Zenodo with its own DOI.
 
 ## License
 

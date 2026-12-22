@@ -1,5 +1,10 @@
 # Changelog
 
+- **0.13.0.**
+  - Continuous integration: every push and pull request runs the test suite on Windows, macOS and Linux with Python 3.10–3.13, drives the editor in jsdom, and builds the package and runs the suite against the installed wheel (`.github/workflows/tests.yml`).
+  - Releases: publishing a GitHub release tagged `vX.Y.Z` checks the tag against the version, tests the built wheel and publishes to PyPI by trusted publishing (`.github/workflows/release.yml`); Zenodo archives each release with a DOI from `CITATION.cff`. See [Development](docs/development.md#releases).
+  - The version lives only in `src/qdraw/__init__.py`; `pyproject.toml` reads it. PyPI metadata (keywords, classifiers, project links) and `pip install qdraw` instructions added.
+  - `tests/test_release.py` keeps the version, `CITATION.cff` and this changelog in step and checks that the package carries its data files.
 - **0.12.1.**
   - 131 mathematical tests check the formulas themselves (algebra, frames and Lindblad dynamics, noise, materials, waveforms) against independent constructions. A [formula index](docs/development.md#formula-index) maps every documented equation to its tests.
   - Fixed: two compiler quadratures (the adiabatic-CPHASE phase corrections and the singlet–triplet shift) and the chirped-carrier phase integral sampled the pulse at its end point, where a waveform is zero (pulses are half-open). This lost half a sample: about 1 part in 8000 of a flat pulse's phase correction. `Waveform.evaluate_closed` now samples [0, T]. Default Hann pulses were unaffected.

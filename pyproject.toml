@@ -4,14 +4,32 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qdraw"
-version = "0.12.1"
+dynamic = ["version"]                # from qdraw.__version__ (src/qdraw/__init__.py)
 description = "Open-source simulator for spin qubits in quantum-dot arrays: Heisenberg chains and lattices, ideal and noisy dynamics."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Vasilis Skarlatos"}]
+keywords = ["quantum computing", "spin qubits", "quantum dots", "Heisenberg model", "open quantum systems", "simulation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 dependencies = ["numpy>=1.24", "scipy>=1.10", "jsonschema>=4.18"]
+
+[project.urls]
+Homepage = "https://github.com/BillSkarlatos/qdraw"
+Documentation = "https://github.com/BillSkarlatos/qdraw#documentation"
+Changelog = "https://github.com/BillSkarlatos/qdraw/blob/main/CHANGELOG.md"
+Issues = "https://github.com/BillSkarlatos/qdraw/issues"
 
 [project.scripts]
 qdraw = "qdraw.cli:main"
@@ -20,6 +38,9 @@ qdraw = "qdraw.cli:main"
 qutip = ["qutip>=5.0"]
 plot = ["matplotlib>=3.7"]
 test = ["pytest>=7", "qutip>=5.0"]
+
+[tool.setuptools.dynamic]
+version = {attr = "qdraw.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]

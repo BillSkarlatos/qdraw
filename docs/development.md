@@ -29,7 +29,7 @@ How QDraw is built, how it is tested, and what comes next.
 
 ## Validation
 
-`tests/` holds 507 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 45 checks (needs `npm install jsdom`). The [formula index](#formula-index) below lists, for every equation in the physics, noise and materials pages, the tests that check it.
+`tests/` holds 510 tests, and `tests/gui_smoke.mjs` drives the editor in jsdom through 45 checks (needs `npm install jsdom`). The [formula index](#formula-index) below lists, for every equation in the physics, noise and materials pages, the tests that check it.
 
 - **Mathematics (131 tests).** The three `test_math_*.py` files test the formulas themselves: no expected value is computed by qdraw.
   - *Algebra* (`test_math_algebra.py`). Pauli sums form a matrix algebra (sums, products, adjoints, site order) and satisfy su(2). Ladder components rotate at their charge frequency. Exchange is (SWAP − 1)/2, and DM is antisymmetric with the two-spin spectrum {0, 0, −J/2 ± √(J² + D²)/2}. LD, ST and EO states have their defining spin quantum numbers, and the EO axes are 120° apart. Gates follow the OpenQASM definitions, and lowered two-qubit gates multiply back out. ZYZ and EO decompositions reconstruct random unitaries. The stored EO CZ has the Makhlin invariants of CZ. Fidelity and leakage follow their definitions, and lattice generators have the right graphs.
@@ -122,6 +122,32 @@ How QDraw is built, how it is tested, and what comes next.
 | Alloy bowing, hole-mass bowing, alloy $g$ | [materials](materials.md#sources) | `materials_inas_ingaas`; `math_formulas`: symmetry |
 
 Test files are named without the `test_` prefix.
+
+## Releases
+
+### Continuous integration
+
+`.github/workflows/tests.yml` runs on every push to `main` and on every pull request:
+
+- **pytest** on Windows, macOS and Linux with Python 3.10, 3.11, 3.12 and 3.13 (12 jobs), with Node installed so the editor-model tests run;
+- **editor smoke test**: starts `qdraw gui` and drives it in jsdom (`tests/gui_smoke.mjs`);
+- **package**: builds the sdist and wheel, checks them with `twine check --strict`, installs the wheel into a clean environment and runs the whole suite against it, so missing package data fails here and not on a user's machine.
+
+The badge at the top of the README shows the state of `main`.
+
+### Publishing a release
+
+1. Set the new version in `src/qdraw/__init__.py` (the only place it lives) and in `CITATION.cff`, and add the changelog entry. `tests/test_release.py` fails until all three agree.
+2. Push to `main` and wait for the tests to pass.
+3. On GitHub, draft a release with a new tag `vX.Y.Z` (the same version) and publish it.
+
+`.github/workflows/release.yml` then checks that the tag matches the version and `CITATION.cff`, builds the package with the README's links pinned to that tag, tests the built wheel, and uploads it to PyPI. Zenodo archives the same release and mints its DOI.
+
+### One-time setup
+
+- **PyPI.** At pypi.org, under *Your account → Publishing*, add a pending trusted publisher: project `qdraw`, owner `BillSkarlatos`, repository `qdraw`, workflow `release.yml`, environment `pypi`. No password or token is stored anywhere.
+- **GitHub.** Under *Settings → Environments*, create an environment named `pypi`. Adding yourself as a required reviewer makes every upload wait for your approval.
+- **Zenodo.** Sign in to zenodo.org with GitHub, open *GitHub* in the account menu, and switch the repository on. The next published release gets a DOI; add the DOI badge to the README and the DOI to `CITATION.cff` afterwards.
 
 ## Roadmap
 
